@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nexora Packaging — 3&Prime; Box</title>
+</head>
+<body style="margin:0;background:#FCF9F8">
+
+<!-- ============================================================= -->
+<!-- ====  NEXORA — SITE NAVBAR  ·  COPY BLOCK START           ==== -->
+<!-- ====  Paste everything between START and END into the       ==== -->
+<!-- ====  WordPress theme's HEADER template part (NOT into any   ==== -->
+<!-- ====  individual page). Self-contained: CSS + HTML + JS,     ==== -->
+<!-- ====  scoped to .nexora-navbar / .nx-*  (no theme collisions).===  -->
+<!-- ============================================================= -->
+<!--
+  2026-09-15: client reported "Resources" and the search icon as "not working".
+  Fixed — Resources now points to faq.html's live URL (the most complete
+  resources-type page currently built; repoint to a dedicated Resources hub
+  if/when Blog + White Papers + FAQ get a combined landing page). Search is
+  now a real functioning control: click the icon to reveal an inline search
+  box that submits to WordPress's built-in search (?s=query) — no dedicated
+  results page needed, WordPress serves its default search-results template.
+
+  REPLACE before go-live:
+    #nx-account          -> Shopify / WooCommerce account URL (dynamic: show avatar/name when logged in)
+    #nx-cart             -> Shopify / WooCommerce cart URL (dynamic: show live item count badge)
+    #nx-quote            -> Get a Custom Quote URL (custom quote form / page)
+  DEV: wire cart count + account state to your store platform. Keep header
+  sticky if the theme supports it (already sticky here via position:sticky).
+-->
+
+<style>
+/* =====================================================================
+   NEXORA NAVBAR — scoped styles
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.nexora-navbar{
+  --nx-bg:#FCF9F8!important;
+  --nx-ink:#030302!important;
+  --nx-ink-70:rgba(3,3,2,.66);
+  --nx-ink-45:rgba(3,3,2,.45);
+  --nx-border:#D3CEC5!important;
+  --nx-border-soft:rgba(211,206,197,.55)!important;
+  --nx-dark:#030302!important;
+  --nx-ease:cubic-bezier(.6,0,.2,1)!important;
+  --nx-ease-out:cubic-bezier(.16,1,.3,1)!important;
+
+  position:sticky!important;top:0!important;z-index:999!important;
+  background:var(--nx-bg)!important;
+  border-bottom:1px solid var(--nx-border-soft)!important;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif!important;
+  color:var(--nx-ink)!important;
+  -webkit-font-smoothing:antialiased!important;
+}
+.nexora-navbar *,.nexora-navbar *::before,.nexora-navbar *::after{box-sizing:border-box!important;}
+.nexora-navbar ul{list-style:none!important;margin:0!important;padding:0!important;}
+.nexora-navbar a{color:inherit!important;text-decoration:none!important;}
+.nexora-navbar button{font:inherit!important;color:inherit!important;background:none!important;border:0!important;cursor:pointer!important;}
+.nexora-navbar svg{display:block!important;}
+
+.nx-nav__bar{
+  max-width:1400px!important;margin-inline:auto!important;
+  padding-inline:clamp(20px,5vw,48px)!important;
+  height:76px!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;
+}
+.nx-nav__logo{
+  flex:none!important;
+  display:flex!important;align-items:center!important;
+}
+.nx-nav__logo img{
+  display:block!important;height:34px!important;width:auto!important;
+}
+.nx-nav__links{
+  display:flex!important;align-items:center!important;gap:clamp(18px,2.2vw,34px)!important;
+  flex:1!important;justify-content:center!important;
+}
+.nx-nav__links a{
+  font-size:10.5px!important;font-weight:600!important;letter-spacing:.1em!important;text-transform:uppercase!important;
+  padding-block:6px!important;position:relative!important;white-space:nowrap!important;
+}
+.nx-nav__links a::after{
+  content:""!important;position:absolute!important;left:0!important;bottom:0!important;width:100%!important;height:1px!important;background:var(--nx-ink)!important;
+  transform:scaleX(0)!important;transform-origin:right!important;transition:transform .4s var(--nx-ease-out)!important;
+}
+.nx-nav__links a:hover::after,.nx-nav__links a:focus-visible::after{transform:scaleX(1)!important;transform-origin:left!important;}
+
+.nx-nav__actions{display:flex!important;align-items:center!important;gap:18px!important;flex:none!important;}
+.nx-nav__icon{
+  width:22px!important;height:22px!important;display:grid!important;place-items:center!important;position:relative!important;
+  padding:0!important;margin:0!important;line-height:1!important;vertical-align:middle!important;
+  color:var(--nx-ink)!important;transition:opacity .3s!important;
+}
+.nx-nav__icon:hover{opacity:.6!important;}
+.nx-nav__icon svg{width:19px!important;height:19px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.5!important;}
+.nx-nav__cart-count{
+  position:absolute!important;top:-6px!important;right:-8px!important;min-width:16px!important;height:16px!important;padding:0 3px!important;
+  background:var(--nx-ink)!important;color:#fff!important;border-radius:50%!important;
+  font-size:9px!important;font-weight:700!important;display:grid!important;place-items:center!important;line-height:1!important;
+}
+.nx-nav__cart-count[data-count="0"]{display:none!important;}
+
+.nx-nav__search{position:relative!important;}
+.nx-nav__search-panel{
+  position:absolute!important;top:calc(100% + 14px)!important;right:0!important;z-index:10!important;
+  display:flex!important;align-items:center!important;gap:6px!important;
+  background:var(--nx-bg)!important;border:1px solid var(--nx-border)!important;
+  padding:6px 6px 6px 16px!important;min-width:240px!important;
+  box-shadow:0 16px 40px rgba(3,3,2,.14)!important;
+}
+.nx-nav__search-panel[hidden]{display:none!important;}
+.nx-nav__search-panel input{
+  flex:1!important;border:0!important;background:transparent!important;outline:0!important;
+  font:inherit!important;font-size:13px!important;color:var(--nx-ink)!important;
+}
+.nx-nav__search-panel input::placeholder{color:var(--nx-ink-45)!important;}
+.nx-nav__search-panel button{
+  width:32px!important;height:32px!important;flex:none!important;display:grid!important;place-items:center!important;color:var(--nx-ink)!important;
+}
+.nx-nav__search-panel button svg{width:16px!important;height:16px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.6!important;}
+@media (max-width:520px){
+  .nx-nav__search-panel{position:fixed!important;top:76px!important;left:16px!important;right:16px!important;min-width:0!important;}
+}
+
+.nexora-navbar .nx-btn{
+  --btn-bg:var(--nx-dark)!important;--btn-fg:#fff!important;--btn-bd:var(--nx-dark)!important;--btn-sweep:#fff!important;
+  position:relative!important;z-index:0!important;overflow:hidden!important;
+  display:inline-flex!important;align-items:center!important;gap:.6em!important;padding:12px 22px!important;
+  font-size:11px!important;font-weight:600!important;letter-spacing:.14em!important;text-transform:uppercase!important;
+  background:var(--btn-bg)!important;color:var(--btn-fg)!important;border:1px solid var(--btn-bd)!important;
+  transition:color .02s linear .38s, border-color .4s var(--nx-ease)!important;
+  white-space:nowrap!important;
+}
+.nexora-navbar .nx-btn>span{position:relative!important;z-index:2!important;}
+.nexora-navbar .nx-btn::before{
+  content:""!important;position:absolute!important;z-index:1!important;inset:0!important;background:var(--btn-sweep)!important;
+  transform:translateY(101%)!important;transition:transform .4s var(--nx-ease-out)!important;
+}
+.nexora-navbar .nx-btn:hover::before,.nexora-navbar .nx-btn:focus-visible::before{transform:translateY(0)!important;}
+.nexora-navbar .nx-btn:hover,.nexora-navbar .nx-btn:focus-visible{color:var(--nx-ink)!important;border-color:var(--nx-dark)!important;}
+
+.nx-nav__burger{
+  display:none!important;flex:none!important;width:34px!important;height:34px!important;position:relative!important;
+}
+.nx-nav__burger span{
+  position:absolute!important;left:6px!important;right:6px!important;height:1.5px!important;background:var(--nx-ink)!important;
+  transition:transform .35s var(--nx-ease-out),opacity .25s!important;
+}
+.nx-nav__burger span:nth-child(1){top:12px!important;}
+.nx-nav__burger span:nth-child(2){top:17px!important;}
+.nx-nav__burger span:nth-child(3){top:22px!important;}
+.nexora-navbar.is-open .nx-nav__burger span:nth-child(1){transform:translateY(5px) rotate(45deg)!important;}
+.nexora-navbar.is-open .nx-nav__burger span:nth-child(2){opacity:0!important;}
+.nexora-navbar.is-open .nx-nav__burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg)!important;}
+
+@media (max-width:980px){
+  .nx-nav__links{display:none!important;}
+  .nx-nav__burger{display:block!important;}
+}
+@media (max-width:560px){
+  .nx-nav__actions > a.nx-btn{display:none!important;}
+}
+
+.nx-nav__mobile{
+  display:grid!important;grid-template-rows:0fr!important;transition:grid-template-rows .45s var(--nx-ease-out)!important;
+  border-top:0 solid var(--nx-border-soft)!important;
+}
+.nexora-navbar.is-open .nx-nav__mobile{grid-template-rows:1fr!important;border-top-width:1px!important;}
+.nx-nav__mobile-inner{overflow:hidden!important;}
+.nx-nav__mobile ul{padding:10px clamp(20px,5vw,48px) 22px!important;}
+.nx-nav__mobile a{
+  display:block!important;padding:13px 0!important;font-size:12px!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase!important;
+  border-bottom:1px solid var(--nx-border-soft)!important;
+}
+.nx-nav__mobile li:last-child a{border-bottom:0!important;}
+.nx-nav__mobile-cta{padding-top:16px!important;}
+.nx-nav__mobile-cta a.nx-btn{display:flex!important;width:100%!important;justify-content:center!important;padding:15px 22px!important;border-bottom:0!important;}
+
+@media (prefers-reduced-motion:reduce){
+  .nexora-navbar *,.nexora-navbar *::before,.nexora-navbar *::after{transition-duration:.001ms!important;}
+}
+</style>
+
+
+<header class="nexora-navbar" data-nx-navbar>
+
+  <div class="nx-nav__bar">
+    <a class="nx-nav__logo" href="index.html" aria-label="Nexora Packaging — home">
+      <img src="https://nexorapackaging.com/wp-content/uploads/2026/09/Nexora-Logo_1.png" alt="Nexora Packaging">
+    </a>
+
+    <nav class="nx-nav__links" aria-label="Primary">
+      <a href="shop.html">Shop</a>
+      <a href="industries.html">Shop by Industry</a>
+      <a href="import-export.html">Import Export</a>
+      <a href="order-a-sample.html">Order a Sample</a>
+      <a href="custom-size.html">Custom Packaging</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">Resources</a>
+    </nav>
+
+    <div class="nx-nav__actions">
+      <div class="nx-nav__search" data-nx-search-wrap>
+        <button class="nx-nav__icon" type="button" aria-label="Search" aria-expanded="false" data-nx-search-toggle>
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+        <form class="nx-nav__search-panel" action="index.html" method="get" data-nx-search-form hidden>
+          <input type="search" name="s" placeholder="Search products&hellip;" aria-label="Search products" required>
+          <button type="submit" aria-label="Submit search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+        </form>
+      </div>
+      <a class="nx-nav__icon" href="#nx-demo-only" aria-label="Account">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+      <a class="nx-nav__icon" href="#nx-demo-only" aria-label="Cart">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="nx-nav__cart-count" data-count="0">0</span>
+      </a>
+      <a class="nx-btn" href="custom-size.html#nx-quote"><span>Get a Custom Quote</span></a>
+      <button class="nx-nav__burger" type="button" aria-label="Toggle menu" aria-expanded="false" data-nx-burger>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nx-nav__mobile">
+    <div class="nx-nav__mobile-inner">
+      <ul>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="industries.html">Shop by Industry</a></li>
+        <li><a href="import-export.html">Import Export</a></li>
+        <li><a href="order-a-sample.html">Order a Sample</a></li>
+        <li><a href="custom-size.html">Custom Packaging</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="faq.html">Resources</a></li>
+        <li class="nx-nav__mobile-cta"><a class="nx-btn" href="custom-size.html#nx-quote"><span>Get a Custom Quote</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+</header>
+
+
+<script>
+(function () {
+  "use strict";
+  var root = document.querySelector('[data-nx-navbar]');
+  if (!root || root.dataset.nxInit === '1') return;
+  root.dataset.nxInit = '1';
+
+  var burger = root.querySelector('[data-nx-burger]');
+  burger.addEventListener('click', function () {
+    var open = root.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  /* search toggle — submits to WordPress's built-in search (?s=) */
+  var searchWrap = root.querySelector('[data-nx-search-wrap]');
+  var searchToggle = root.querySelector('[data-nx-search-toggle]');
+  var searchForm = root.querySelector('[data-nx-search-form]');
+  var searchInput = searchForm.querySelector('input');
+  searchToggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var willOpen = searchForm.hidden;
+    searchForm.hidden = !willOpen;
+    searchToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    if (willOpen) searchInput.focus();
+  });
+  document.addEventListener('click', function (e) {
+    if (!searchForm.hidden && !searchWrap.contains(e.target)) {
+      searchForm.hidden = true;
+      searchToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !searchForm.hidden) {
+      searchForm.hidden = true;
+      searchToggle.setAttribute('aria-expanded', 'false');
+      searchToggle.focus();
+    }
+  });
+
+  /* DEV: replace with live cart item count from Shopify / WooCommerce AJAX cart */
+})();
+</script>
+
+<!-- ============================================================= -->
+<!-- ====  NEXORA — SITE NAVBAR  ·  COPY BLOCK END             ==== -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- ====  NEXORA — PRODUCT: 3" MICROCHIP BOX  ·  COPY BLOCK START  ==== -->
+<!-- ====  Paste everything between START and END into a single  ==== -->
+<!-- ====  WordPress "Custom HTML" widget on this product page.  ==== -->
+<!-- ====  Self-contained: CSS + HTML + JS, scoped to           ==== -->
+<!-- ====  .nexora-product / .nx-*  (no theme collisions).      ==== -->
+<!-- ====  Add to Cart is a real WooCommerce <form class="cart"> (not a  ==== -->
+<!-- ====  shortcode), using product id="442" -- confirmed real.   ==== -->
+<!-- ============================================================= -->
+<!--
+  REPLACE before go-live:
+    shop.html                          -> Shop page URL
+    product-*.html (related links)      -> the other product page URLs
+    #nx-contact                         -> contact page URL
+    #nx-custom                          -> custom project page URL
+    Inquiry form submit handler         -> wire to your form plugin / email (see JS: TODO)
+    Product ID "442" (form hidden inputs, button value, data-product-id) ->
+      CONFIRMED as the real WooCommerce product ID for this box (client
+      verified against wp-admin Products list, 2026-09-17) -- no ID swap
+      needed. 2026-09-18: moved off the [add_to_cart] shortcode (risk: some
+      Elementor "HTML" widgets don't run shortcodes -- Elementor has a
+      separate dedicated "Shortcode" widget for that) onto a real
+      <form class="cart"> that always renders regardless of widget type,
+      handled by this page's own JS calling WooCommerce's real AJAX endpoint
+      directly (see JS above) rather than relying on the theme to
+      auto-intercept it. Only remaining requirement: WooCommerce active on
+      the live site.
+  Prices are the current catalogue per-unit INR prices. Tiered discount: 10+ units 10% off, 20+ units 20% off.
+-->
+
+<style>
+/* =====================================================================
+   NEXORA PRODUCT — scoped styles  (shared across all product pages)
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+.nexora-product{
+  --nx-bg:#FCF9F8!important;
+  --nx-ink:#030302!important;
+  --nx-ink-70:rgba(3,3,2,.66);
+  --nx-ink-45:rgba(3,3,2,.45);
+  --nx-border:#D3CEC5!important;
+  --nx-border-soft:rgba(211,206,197,.55)!important;
+  --nx-surface:#FFFFFF!important;
+  --nx-dark:#030302!important;
+  --nx-on-dark-60:rgba(255,255,255,.6);
+  --nx-shadow-lg:0 2px 6px rgba(3,3,2,.06), 0 40px 80px -32px rgba(3,3,2,.30)!important;
+
+  --nx-fs-eyebrow:12px!important;
+  --nx-fs-h2:clamp(24px, 1.4vw + 16px, 30px);
+  --nx-fs-h3:clamp(18px, .6vw + 14px, 22px);
+  --nx-fs-body:14px!important;
+  --nx-fs-lead:clamp(15px, .5vw + 13px, 17px)!important;
+
+  --nx-section-y:clamp(40px, 5vw, 76px)!important;
+  --nx-gutter:clamp(20px, 5vw, 64px)!important;
+  --nx-maxw:1440px!important;
+  --nx-ease:cubic-bezier(.6,0,.2,1)!important;
+  --nx-ease-out:cubic-bezier(.16,1,.3,1)!important;
+
+  background:var(--nx-bg)!important;color:var(--nx-ink)!important;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif!important;
+  font-size:var(--nx-fs-body)!important;line-height:1.7!important;
+  -webkit-font-smoothing:antialiased!important;text-rendering:optimizeLegibility!important;overflow-x:clip!important;
+}
+.nexora-product *,.nexora-product *::before,.nexora-product *::after{box-sizing:border-box!important;}
+.nexora-product h1,.nexora-product h2,.nexora-product h3,.nexora-product h4,
+.nexora-product p,.nexora-product ul,.nexora-product li,.nexora-product figure{margin:0!important;padding:0!important;}
+.nexora-product ul{list-style:none!important;}
+.nexora-product img{display:block!important;max-width:100%!important;height:auto!important;}
+.nexora-product a{color:inherit!important;text-decoration:none!important;}
+.nexora-product button{font:inherit!important;color:inherit!important;background:none!important;border:0!important;cursor:pointer!important;}
+
+.nexora-product .nx-gallery__main img,
+.nexora-product .nx-gallery__thumb img,
+.nexora-product .nx-rel-card__media img{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;
+}
+
+/* primitives */
+.nx-container{width:100%!important;max-width:var(--nx-maxw)!important;margin-inline:auto!important;padding-inline:var(--nx-gutter)!important;}
+.nx-section{position:relative!important;padding-block:var(--nx-section-y)!important;}
+.nx-eyebrow{
+  font-size:var(--nx-fs-eyebrow)!important;font-weight:600!important;letter-spacing:.24em!important;text-transform:uppercase!important;
+  color:var(--nx-ink-70)!important;display:flex!important;align-items:center!important;gap:.9em!important;
+}
+.nx-eyebrow::before{content:""!important;width:32px!important;height:1px!important;background:var(--nx-ink)!important;flex:none!important;opacity:.5!important;}
+.nx-h2{font-size:var(--nx-fs-h2)!important;font-weight:600!important;line-height:1.15!important;text-transform:uppercase!important;letter-spacing:.005em!important;}
+.nx-h3{font-size:var(--nx-fs-h3)!important;font-weight:600!important;line-height:1.2!important;text-transform:uppercase!important;letter-spacing:.01em!important;}
+.nx-lead{font-size:var(--nx-fs-lead)!important;line-height:1.6!important;color:var(--nx-ink-70)!important;max-width:60ch!important;}
+.nx-sec-head{margin-bottom:clamp(28px,4vw,44px)!important;}
+.nx-sec-head .nx-h2{margin-top:14px!important;}
+
+/* buttons */
+.nexora-product .nx-btn{
+  --btn-bg:var(--nx-dark)!important;--btn-fg:#fff!important;--btn-bd:var(--nx-dark)!important;--btn-sweep:#fff!important;
+  position:relative!important;z-index:0!important;overflow:hidden!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.7em!important;padding:15px 26px!important;
+  font-size:12px!important;font-weight:600!important;letter-spacing:.16em!important;text-transform:uppercase!important;
+  background:var(--btn-bg)!important;color:var(--btn-fg)!important;border:1px solid var(--btn-bd)!important;
+  transition:border-color .45s var(--nx-ease)!important;
+}
+.nexora-product .nx-btn > span{position:relative!important;z-index:2!important;display:inline-flex!important;align-items:center!important;gap:.7em!important;}
+.nexora-product .nx-btn::before{
+  content:""!important;position:absolute!important;z-index:1!important;inset:0!important;background:var(--btn-sweep)!important;
+  transform:translateY(101%)!important;transition:transform .5s var(--nx-ease-out)!important;
+}
+.nexora-product .nx-btn:hover::before,.nexora-product .nx-btn:focus-visible::before{transform:translateY(0)!important;}
+.nx-btn__arrow{transition:transform .4s var(--nx-ease)!important;}
+.nexora-product .nx-btn:hover .nx-btn__arrow{transform:translateX(4px)!important;}
+.nexora-product .nx-btn--primary{--btn-bg:var(--nx-dark)!important;--btn-fg:#fff!important;--btn-bd:var(--nx-dark)!important;--btn-sweep:#fff!important;}
+.nexora-product .nx-btn--primary:hover,.nexora-product .nx-btn--primary:focus-visible{color:var(--nx-ink)!important;border-color:var(--nx-dark)!important;}
+.nexora-product .nx-btn--secondary{--btn-bg:transparent!important;--btn-fg:var(--nx-ink)!important;--btn-bd:var(--nx-border)!important;--btn-sweep:var(--nx-dark)!important;}
+.nexora-product .nx-btn--secondary:hover,.nexora-product .nx-btn--secondary:focus-visible{color:#fff!important;border-color:var(--nx-dark)!important;}
+.nexora-product .nx-btn--ghost-dark{--btn-bg:transparent!important;--btn-fg:#fff!important;--btn-bd:rgba(255,255,255,.4)!important;--btn-sweep:#fff!important;}
+.nexora-product .nx-btn--ghost-dark:hover,.nexora-product .nx-btn--ghost-dark:focus-visible{color:var(--nx-ink)!important;border-color:#fff!important;}
+
+.nx-link{
+  display:inline-flex!important;align-items:center!important;gap:.55em!important;
+  font-size:12px!important;font-weight:600!important;letter-spacing:.16em!important;text-transform:uppercase!important;
+  padding-bottom:4px!important;position:relative!important;
+}
+.nx-link::after{content:""!important;position:absolute!important;left:0!important;bottom:0!important;width:100%!important;height:1px!important;background:currentColor!important;transform:scaleX(0)!important;transform-origin:right!important;transition:transform .5s var(--nx-ease-out)!important;}
+.nx-link:hover::after{transform:scaleX(1)!important;transform-origin:left!important;}
+.nx-link:hover .nx-btn__arrow{transform:translateX(4px)!important;}
+
+.nx-reveal{opacity:0!important;transform:translateY(22px)!important;transition:opacity .8s var(--nx-ease-out),transform .8s var(--nx-ease-out)!important;transition-delay:calc(var(--d,0)*70ms)!important;}
+.nx-reveal.is-in{opacity:1!important;transform:none!important;}
+
+/* =====================================================================
+   BREADCRUMB
+   ===================================================================== */
+.nx-crumb{
+  border-bottom:1px solid var(--nx-border-soft)!important;padding-block:15px!important;
+  font-size:11px!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--nx-ink-45)!important;
+}
+.nx-crumb a{transition:color .3s!important;}
+.nx-crumb a:hover{color:var(--nx-ink)!important;}
+.nx-crumb .sep{margin:0 .7em!important;opacity:.5!important;}
+.nx-crumb .cur{color:var(--nx-ink)!important;}
+
+/* =====================================================================
+   PRODUCT DETAIL (gallery + info)
+   ===================================================================== */
+.nx-pd{padding-top:clamp(20px,3vw,36px)!important;padding-bottom:var(--nx-section-y)!important;}
+.nx-pd__grid{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;gap:clamp(30px,5vw,72px)!important;align-items:start!important;}
+
+.nx-gallery{position:sticky!important;top:22px!important;}
+.nx-gallery__main{position:relative!important;aspect-ratio:1/1!important;overflow:hidden!important;border:1px solid var(--nx-border)!important;background:#fff!important;}
+.nx-gallery__main img{opacity:0!important;transition:opacity .45s var(--nx-ease)!important;}
+.nx-gallery__main img.is-active{opacity:1!important;}
+.nx-gallery__thumbs{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:8px!important;margin-top:8px!important;}
+.nx-gallery__thumb{position:relative!important;aspect-ratio:1/1!important;overflow:hidden!important;border:1px solid var(--nx-border)!important;background:#fff!important;opacity:.55!important;transition:opacity .3s,border-color .3s!important;}
+.nx-gallery__thumb:hover{opacity:1!important;}
+.nx-gallery__thumb.is-active{opacity:1!important;border-color:var(--nx-ink)!important;}
+.nexora-product .nx-gallery__arrow{
+  position:absolute!important;top:50%!important;z-index:3!important;
+  width:32px!important;height:32px!important;margin-top:-16px!important;
+  padding:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  background:rgba(255,255,255,.92)!important;color:var(--nx-ink)!important;
+  border:1px solid var(--nx-border)!important;border-radius:0!important;
+  line-height:0!important;
+  transition:background-color .3s,color .3s,border-color .3s!important;
+}
+.nexora-product .nx-gallery__arrow svg{
+  display:block!important;width:14px!important;height:14px!important;
+  stroke:currentColor!important;fill:none!important;stroke-width:2!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.nexora-product .nx-gallery__arrow:hover,
+.nexora-product .nx-gallery__arrow:focus-visible{background:var(--nx-ink)!important;color:#fff!important;border-color:var(--nx-ink)!important;}
+.nexora-product .nx-gallery__arrow--prev{left:10px!important;}
+.nexora-product .nx-gallery__arrow--next{right:10px!important;}
+@media (max-width:440px){
+  .nexora-product .nx-gallery__arrow{width:28px!important;height:28px!important;margin-top:-14px!important;}
+  .nexora-product .nx-gallery__arrow svg{width:12px!important;height:12px!important;}
+}
+
+.nexora-product .nx-pd__eyebrow{margin-bottom:12px!important;}
+/* .nexora-product prefix added to these (2026-09-18) -- bare .nx-pd__title
+   and .nx-pd__price/.nx-pd__save selectors were losing to the sitewide
+   ".nexora-product h1,...,p{margin:0!important}" reset, which has higher
+   specificity (class+element vs single class) -- same bug pattern fixed
+   elsewhere on this site. This is why "top padding before/after the
+   product name" and the save-line margin were never actually rendering. */
+.nexora-product .nx-pd__title{font-size:clamp(24px,3vw,34px)!important;font-weight:600!important;text-transform:uppercase!important;line-height:1.12!important;letter-spacing:-.01em!important;margin:22px 0 16px!important;}
+.nexora-product .nx-pd__price{display:flex!important;align-items:baseline!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:14px 0 18px!important;}
+.nx-pd__price b{font-size:20px!important;font-weight:600!important;}
+.nx-pd__price em{font-style:normal!important;font-size:11px!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--nx-ink-45)!important;}
+.nx-pd__intro{color:var(--nx-ink-70)!important;line-height:1.7!important;max-width:54ch!important;}
+
+/* quantity dropdown + Order a Sample / Custom Product (2026-09-18): sits
+   between the intro and the Product Specification form, above Upload Your
+   Logo, per client request. #nx-qty-select drives the real Add to Cart
+   form's hidden quantity input via JS (see script). */
+.nx-pd__qty{display:flex!important;align-items:center!important;gap:12px!important;margin-top:22px!important;}
+.nx-pd__qty label{font-size:11px!important;font-weight:600!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--nx-ink-45)!important;}
+.nx-pd__qty select{
+  background:var(--nx-surface)!important;border:1px solid var(--nx-border)!important;
+  padding:10px 14px!important;font:inherit!important;font-size:13px!important;color:var(--nx-ink)!important;cursor:pointer!important;
+}
+.nx-pd__qty select:focus{outline:none!important;border-color:var(--nx-ink)!important;}
+.nx-pd__qty-actions{display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin-top:20px!important;}
+
+.nx-variant{margin-top:22px!important;}
+.nx-variant__label{display:block!important;font-size:11px!important;font-weight:600!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--nx-ink-45)!important;margin-bottom:10px!important;}
+.nx-variant__label b{color:var(--nx-ink)!important;font-weight:600!important;}
+.nx-variant__opts{display:flex!important;flex-wrap:wrap!important;gap:8px!important;}
+.nx-opt{
+  padding:9px 15px!important;border:1px solid var(--nx-border)!important;
+  font-size:11px!important;font-weight:600!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:var(--nx-ink-70)!important;
+  transition:background-color .3s,color .3s,border-color .3s!important;
+}
+.nx-opt:hover{border-color:var(--nx-ink)!important;color:var(--nx-ink)!important;}
+.nx-opt.is-active{background:var(--nx-ink)!important;color:#fff!important;border-color:var(--nx-ink)!important;}
+
+/* PRODUCT SPECIFICATION FORM (2026-09-18): live CF7 form (id=ee84683)
+   embedded inline -- no popup, contains exactly Membrane / Upload Logo /
+   Suitable For + its own Submit button, CF7 handles the AJAX submit itself.
+   Scoped to .nx-spec-embed (not the generic .nexora-product .wpcf7-form
+   safety net used by the Inquiry modal's CF7 form) so this one gets its own
+   pill-styled radio/checkbox look and small ghost submit button without
+   affecting the other CF7 form on this page. */
+.nx-spec-embed{margin-top:22px!important;}
+.nx-spec-embed .wpcf7-form{border:1px solid var(--nx-border)!important;background:var(--nx-surface)!important;padding:clamp(22px,3vw,32px)!important;}
+.nx-spec-embed .wpcf7-form p{margin:0 0 16px!important;}
+.nx-spec-embed .wpcf7-form>p:last-of-type{margin-bottom:0!important;}
+.nx-spec-embed .wpcf7-form label{display:block!important;font-size:11px!important;font-weight:600!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--nx-ink-45)!important;margin-bottom:10px!important;}
+.nx-spec-embed .wpcf7-radio,.nx-spec-embed .wpcf7-checkbox{display:flex!important;flex-wrap:wrap!important;gap:8px!important;}
+.nx-spec-embed .wpcf7-list-item{margin:0!important;}
+.nx-spec-embed .wpcf7-list-item label{
+  display:inline-flex!important;align-items:center!important;gap:.5em!important;
+  padding:9px 14px!important;border:1px solid var(--nx-border)!important;
+  font-size:12px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:var(--nx-ink-70)!important;
+  margin:0!important;cursor:pointer!important;
+  transition:background-color .25s,border-color .25s,color .25s!important;
+}
+.nx-spec-embed .wpcf7-list-item input{margin:0!important;accent-color:var(--nx-ink)!important;}
+.nx-spec-embed .wpcf7-list-item label:hover{border-color:var(--nx-ink)!important;color:var(--nx-ink)!important;}
+.nx-spec-embed .wpcf7-list-item label:has(input:checked){border-color:var(--nx-ink)!important;color:var(--nx-ink)!important;background:var(--nx-border-soft)!important;}
+.nx-spec-embed input[type=file]{font-size:12px!important;color:var(--nx-ink-70)!important;}
+.nx-spec-embed input.wpcf7-submit{width:auto!important;margin-top:4px!important;padding:10px 20px!important;font-size:10.5px!important;font-weight:600!important;letter-spacing:.16em!important;text-transform:uppercase!important;background:transparent!important;color:var(--nx-ink)!important;border:1px solid var(--nx-border)!important;cursor:pointer!important;transition:background-color .35s var(--nx-ease),color .35s var(--nx-ease),border-color .35s!important;}
+.nx-spec-embed input.wpcf7-submit:hover,.nx-spec-embed input.wpcf7-submit:focus-visible{background:var(--nx-ink)!important;color:#fff!important;border-color:var(--nx-ink)!important;}
+
+.nx-pd__actions{display:flex!important;flex-wrap:wrap!important;gap:12px!important;margin-top:28px!important;}
+.nx-pd__actions .nx-btn{flex:1 1 auto!important;min-width:160px!important;}
+.nx-qty{display:flex!important;align-items:center!important;gap:8px!important;border:1px solid var(--nx-border)!important;padding:0 14px!important;background:var(--nx-surface)!important;}
+.nx-qty label{font-size:11px!important;font-weight:600!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:var(--nx-ink-45)!important;}
+.nx-qty__input{width:44px!important;border:0!important;background:transparent!important;font:inherit!important;font-size:13px!important;color:var(--nx-ink)!important;padding:12px 0!important;text-align:center!important;}
+.nx-qty__input:focus{outline:none!important;}
+.nexora-product .nx-pd__save{
+  display:inline-block!important;margin-top:14px!important;padding:8px 14px!important;
+  background:var(--nx-border-soft)!important;border:1px solid var(--nx-border)!important;
+  font-size:12px!important;font-weight:700!important;letter-spacing:.04em!important;color:var(--nx-ink)!important;
+}
+.nx-cart-form{display:flex!important;}
+.nexora-product .nx-cart__msg{margin-top:14px!important;font-size:13px!important;line-height:1.6!important;display:none!important;color:var(--nx-ink)!important;}
+.nx-cart__msg.is-visible{display:block!important;}
+.nx-cart__msg.is-success{color:var(--nx-ink)!important;}
+.nx-cart__msg.is-error{color:#b23b2e!important;}
+.nexora-product .nx-cart__msg__row{display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin-top:10px!important;}
+.nx-cart-form .nx-btn[disabled]{opacity:.55!important;cursor:default!important;pointer-events:none!important;}
+.nx-pd__note{font-size:12.5px!important;color:var(--nx-ink-70)!important;line-height:1.6!important;max-width:52ch!important;}
+.nx-pd__trust{display:flex!important;flex-wrap:wrap!important;gap:8px 22px!important;margin-top:22px!important;font-size:10.5px!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:var(--nx-ink-45)!important;}
+.nx-pd__trust span{display:flex!important;align-items:center!important;gap:.6em!important;}
+.nx-pd__trust span::before{content:""!important;width:5px!important;height:5px!important;background:var(--nx-ink)!important;border-radius:50%!important;flex:none!important;}
+
+@media (max-width:900px){
+  .nx-pd__grid{grid-template-columns:1fr!important;gap:30px!important;}
+  .nx-gallery{position:static!important;}
+}
+@media (max-width:440px){
+  .nx-pd__actions .nx-btn{flex:1 1 100%!important;}
+}
+
+/* =====================================================================
+   FEATURES
+   ===================================================================== */
+.nx-block{border-top:1px solid var(--nx-border-soft)!important;}
+.nx-feat__list{display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px 40px!important;}
+.nx-feat__item{display:flex!important;gap:12px!important;font-size:13px!important;color:var(--nx-ink-70)!important;line-height:1.55!important;}
+.nx-feat__item svg{width:16px!important;height:16px!important;flex:none!important;margin-top:3px!important;stroke:var(--nx-ink)!important;fill:none!important;stroke-width:1.6!important;}
+@media (max-width:640px){ .nx-feat__list{grid-template-columns:1fr!important;} }
+
+/* SPEC */
+.nx-spec{border-top:1px solid var(--nx-border)!important;}
+.nx-spec__row{display:grid!important;grid-template-columns:200px 1fr!important;gap:20px!important;padding:15px 0!important;border-bottom:1px solid var(--nx-border-soft)!important;}
+.nx-spec__k{font-size:11px!important;font-weight:600!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--nx-ink-45)!important;}
+.nx-spec__v{font-size:13px!important;color:var(--nx-ink)!important;}
+@media (max-width:520px){ .nx-spec__row{grid-template-columns:1fr!important;gap:4px!important;} }
+
+.nx-ben__grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:1px!important;background:var(--nx-border)!important;border:1px solid var(--nx-border)!important;}
+.nx-ben{background:var(--nx-surface)!important;padding:clamp(20px,2.4vw,28px)!important;}
+.nx-ben b{display:block!important;font-size:11px!important;font-weight:600!important;letter-spacing:.14em!important;text-transform:uppercase!important;margin-bottom:8px!important;}
+.nx-ben span{font-size:12.5px!important;color:var(--nx-ink-70)!important;line-height:1.55!important;}
+@media (max-width:760px){ .nx-ben__grid{grid-template-columns:1fr 1fr!important;} }
+@media (max-width:480px){ .nx-ben__grid{grid-template-columns:1fr!important;} }
+
+/* ACCORDION */
+.nx-acc{border-top:1px solid var(--nx-border)!important;}
+.nx-acc__item{border-bottom:1px solid var(--nx-border)!important;}
+.nx-acc__q{width:100%!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:20px!important;padding:20px 0!important;text-align:left!important;font-size:13px!important;font-weight:600!important;letter-spacing:.04em!important;text-transform:uppercase!important;line-height:1.4!important;}
+.nx-acc__icon{position:relative!important;flex:none!important;width:15px!important;height:15px!important;margin-top:2px!important;}
+.nx-acc__icon::before,.nx-acc__icon::after{content:""!important;position:absolute!important;background:var(--nx-ink)!important;transition:transform .4s var(--nx-ease-out),opacity .3s!important;}
+.nx-acc__icon::before{top:50%!important;left:0!important;width:100%!important;height:1.5px!important;transform:translateY(-50%)!important;}
+.nx-acc__icon::after{left:50%!important;top:0!important;width:1.5px!important;height:100%!important;transform:translateX(-50%)!important;}
+.nx-acc__item.is-open .nx-acc__icon::after{transform:translateX(-50%) rotate(90deg)!important;opacity:0!important;}
+.nx-acc__a{display:grid!important;grid-template-rows:0fr!important;transition:grid-template-rows .45s var(--nx-ease-out)!important;}
+.nx-acc__item.is-open .nx-acc__a{grid-template-rows:1fr!important;}
+.nx-acc__a-inner{overflow:hidden!important;}
+.nx-acc__a p{padding-bottom:20px!important;font-size:13px!important;color:var(--nx-ink-70)!important;line-height:1.7!important;font-weight:400!important;text-transform:none!important;letter-spacing:0!important;max-width:64ch!important;}
+
+/* RELATED */
+.nx-related{background:var(--nx-bg)!important;border-block:1px solid var(--nx-border-soft)!important;}
+.nx-related__grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:16px!important;}
+.nx-rel-card{display:flex!important;flex-direction:column!important;background:var(--nx-surface)!important;border:1px solid var(--nx-border)!important;transition:transform .5s var(--nx-ease-out),box-shadow .5s var(--nx-ease-out),border-color .4s!important;}
+.nx-rel-card:hover{transform:translateY(-5px)!important;box-shadow:var(--nx-shadow-lg)!important;border-color:var(--nx-ink)!important;}
+.nx-rel-card__media{position:relative!important;aspect-ratio:1/1!important;overflow:hidden!important;background:#fff!important;}
+.nx-rel-card__media img{transition:transform 1s var(--nx-ease-out)!important;}
+.nx-rel-card:hover .nx-rel-card__media img{transform:scale(1.06)!important;}
+.nx-rel-card__body{padding:16px!important;display:flex!important;flex-direction:column!important;gap:6px!important;flex:1!important;}
+.nx-rel-card__name{font-size:12.5px!important;font-weight:600!important;letter-spacing:.03em!important;text-transform:uppercase!important;line-height:1.3!important;}
+.nx-rel-card__foot{margin-top:auto!important;padding-top:12px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;font-size:11px!important;color:var(--nx-ink-45)!important;letter-spacing:.06em!important;}
+@media (max-width:760px){ .nx-related__grid{grid-template-columns:1fr!important;} }
+
+/* CONTACT BAND */
+.nx-contact-band{background:var(--nx-dark)!important;color:#fff!important;text-align:center!important;}
+.nx-contact-band .nx-eyebrow{justify-content:center!important;color:var(--nx-on-dark-60)!important;}
+.nx-contact-band .nx-eyebrow::before{background:#fff!important;}
+.nx-contact-band .nx-h2{color:#fff!important;margin:14px 0 10px!important;}
+.nx-contact-band p{color:var(--nx-on-dark-60)!important;font-size:var(--nx-fs-lead)!important;margin-bottom:26px!important;}
+.nx-contact-band__row{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:12px!important;}
+
+/* INQUIRY MODAL */
+.nx-modal{
+  position:fixed!important;inset:0!important;z-index:99999!important;display:grid!important;place-items:center!important;padding:18px!important;
+  background:rgba(3,3,2,.8)!important;opacity:0!important;visibility:hidden!important;transition:opacity .35s var(--nx-ease),visibility .35s!important;
+}
+.nx-modal.is-open{opacity:1!important;visibility:visible!important;}
+.nx-modal__panel{
+  position:relative!important;width:min(560px,100%)!important;max-height:92vh!important;overflow:auto!important;
+  background:var(--nx-bg)!important;border:1px solid var(--nx-border)!important;
+  padding:clamp(24px,4vw,42px)!important;
+  transform:translateY(14px) scale(.98)!important;transition:transform .4s var(--nx-ease-out)!important;
+}
+.nx-modal.is-open .nx-modal__panel{transform:none!important;}
+.nx-modal__close{position:absolute!important;top:12px!important;right:12px!important;width:36px!important;height:36px!important;display:grid!important;place-items:center!important;font-size:20px!important;color:var(--nx-ink)!important;border:1px solid var(--nx-border)!important;}
+.nx-modal__close:hover{background:var(--nx-ink)!important;color:#fff!important;}
+.nx-modal__eyebrow{font-size:10px!important;font-weight:600!important;letter-spacing:.2em!important;text-transform:uppercase!important;color:var(--nx-ink-45)!important;}
+.nexora-product .nx-modal__title{font-size:16px!important;font-weight:600!important;text-transform:uppercase!important;letter-spacing:.04em!important;margin:8px 0 20px!important;padding-right:30px!important;color:var(--nx-ink)!important;}
+.nx-field{margin-bottom:13px!important;}
+.nx-field label{display:block!important;font-size:10px!important;font-weight:600!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--nx-ink-45)!important;margin-bottom:6px!important;}
+.nx-field input,.nx-field textarea{
+  width:100%!important;background:var(--nx-surface)!important;border:1px solid var(--nx-border)!important;
+  padding:12px 14px!important;font:inherit!important;font-size:13px!important;color:var(--nx-ink)!important;
+}
+.nx-field input:focus,.nx-field textarea:focus{outline:none!important;border-color:var(--nx-ink)!important;}
+.nx-field input[readonly]{background:#efe9e2!important;color:var(--nx-ink-70)!important;cursor:default!important;}
+.nx-field textarea{min-height:88px!important;resize:vertical!important;}
+.nx-field--row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:13px!important;}
+.nx-modal__submit{width:100%!important;margin-top:6px!important;}
+.nexora-product .nx-modal__msg{font-size:12px!important;margin-top:10px!important;min-height:1.1em!important;color:var(--nx-ink-70)!important;}
+.nx-modal__msg.is-error{color:#b23b2e!important;}
+.nexora-product .nx-modal__alt{margin-top:14px!important;font-size:12px!important;color:var(--nx-ink-45)!important;line-height:1.6!important;}
+.nx-modal__alt a{text-decoration:underline!important;}
+@media (max-width:420px){ .nx-field--row{grid-template-columns:1fr!important;} }
+
+/* CF7 fallback styling — keeps the live "PRODUCT INQUIRY FORM" (id=06dc882)
+   legible and on-brand even if its own WP admin template doesn't include
+   matching markup/CSS. 2026-09-15: a sibling form on custom-size.html was
+   reported rendering with "very light texts" live — this is a page-level
+   safety net for that same risk. */
+.nexora-product .wpcf7-form p{margin:0 0 13px!important;}
+.nexora-product .wpcf7-form label{display:block!important;font-size:10px!important;font-weight:600!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--nx-ink-45)!important;margin-bottom:6px!important;}
+.nexora-product .wpcf7-form input[type=text],.nexora-product .wpcf7-form input[type=email],.nexora-product .wpcf7-form input[type=tel],.nexora-product .wpcf7-form textarea{width:100%!important;background:var(--nx-surface)!important;border:1px solid var(--nx-border)!important;padding:12px 14px!important;font:inherit!important;font-size:13px!important;color:var(--nx-ink)!important;}
+.nexora-product .wpcf7-form input:focus,.nexora-product .wpcf7-form textarea:focus{outline:none!important;border-color:var(--nx-ink)!important;}
+.nexora-product .wpcf7-form textarea{min-height:88px!important;resize:vertical!important;}
+.nexora-product .wpcf7 input.wpcf7-submit{width:100%!important;margin-top:6px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.7em!important;padding:16px 28px!important;font-size:12px!important;font-weight:600!important;letter-spacing:.16em!important;text-transform:uppercase!important;background:var(--nx-dark)!important;color:#fff!important;border:1px solid var(--nx-dark)!important;cursor:pointer!important;transition:background-color .35s var(--nx-ease),color .35s var(--nx-ease)!important;}
+.nexora-product .wpcf7 input.wpcf7-submit:hover,.nexora-product .wpcf7 input.wpcf7-submit:focus-visible{background:transparent!important;color:var(--nx-ink)!important;}
+.nexora-product .wpcf7-response-output{margin:10px 0 0!important;border:0!important;padding:0!important;font-size:12px!important;color:var(--nx-ink-70)!important;}
+.nexora-product .wpcf7-not-valid-tip{display:block!important;font-size:11px!important;color:#b23b2e!important;margin-top:4px!important;}
+
+@media (max-width:440px){
+  .nexora-product .nx-contact-band__row{width:100%!important;}
+  .nexora-product .nx-contact-band__row .nx-btn{width:100%!important;}
+}
+@media (prefers-reduced-motion:reduce){
+  .nexora-product *,.nexora-product *::before,.nexora-product *::after{transition-duration:.001ms!important;animation-duration:.001ms!important;}
+  .nexora-product .nx-reveal{opacity:1!important;transform:none!important;}
+}
+
+/* NX-PNG-FIT (2026-12-02): transparent cut-out product PNGs sit whole on the
+   white frame (contain + padding) instead of being cropped by object-fit:cover */
+.nexora-product .nx-rel-card__media img[src$=".png"]:not([src*="ChatGPT"]),
+.nexora-product .nx-gallery__main img[src$=".png"]:not([src*="ChatGPT"]),
+.nexora-product .nx-gallery__thumb img[src$=".png"]:not([src*="ChatGPT"]){object-fit:contain!important;padding:7%!important;box-sizing:border-box!important;}
+</style>
+
+
+<div class="nexora-product">
+
+  <!-- ===================== BREADCRUMB ===================== -->
+  <nav class="nx-crumb" aria-label="Breadcrumb">
+    <div class="nx-container">
+      <a href="shop.html">Shop</a><span class="sep">/</span><span class="cur">3&Prime; Box</span>
+    </div>
+  </nav>
+
+
+  <!-- ===================== PRODUCT DETAIL ===================== -->
+  <section class="nx-pd">
+    <div class="nx-container nx-pd__grid">
+
+      <!-- gallery -->
+      <div class="nx-gallery nx-reveal" data-gallery>
+        <div class="nx-gallery__main">
+          <img class="is-active" src="png/39.png" alt="Nexora 3-inch box with four gemstone compartments" loading="eager" decoding="async">
+          <img src="png/45.png" alt="Nexora 3-inch presentation box, view 2" loading="lazy" decoding="async">
+          <img src="png/43.png" alt="Nexora 3-inch presentation box, view 3" loading="lazy" decoding="async">
+          <img src="png/34.png" alt="Nexora 3-inch presentation box, view 4" loading="lazy" decoding="async">
+          <img src="png/36.png" alt="Nexora 3-inch presentation box, view 5" loading="lazy" decoding="async">
+          <img src="png/41.png" alt="Nexora 3-inch presentation box, view 6" loading="lazy" decoding="async">
+          <img src="png/47.png" alt="Nexora 3-inch presentation box, view 7" loading="lazy" decoding="async">
+          <img src="png/49.png" alt="Nexora 3-inch presentation box, view 8" loading="lazy" decoding="async">
+          <img src="png/50.png" alt="Nexora 3-inch presentation box, view 9" loading="lazy" decoding="async">
+          <img src="png/51.png" alt="Nexora 3-inch presentation box, view 10" loading="lazy" decoding="async">
+          <button class="nx-gallery__arrow nx-gallery__arrow--prev" type="button" aria-label="Previous image" data-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="nx-gallery__arrow nx-gallery__arrow--next" type="button" aria-label="Next image" data-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="nx-gallery__thumbs">
+          <button class="nx-gallery__thumb is-active" type="button" data-i="0" aria-label="Show image 1"><img src="png/39.png" alt="" loading="lazy"></button>
+          <button class="nx-gallery__thumb" type="button" data-i="1" aria-label="Show image 2"><img src="png/45.png" alt="" loading="lazy"></button>
+          <button class="nx-gallery__thumb" type="button" data-i="2" aria-label="Show image 3"><img src="png/43.png" alt="" loading="lazy"></button>
+          <button class="nx-gallery__thumb" type="button" data-i="3" aria-label="Show image 4"><img src="png/34.png" alt="" loading="lazy"></button>
+          <button class="nx-gallery__thumb" type="button" data-i="4" aria-label="Show image 5"><img src="png/36.png" alt="" loading="lazy"></button>
+          <button class="nx-gallery__thumb" type="button" data-i="5" aria-label="Show image 6"><img src="png/41.png" alt="" loading="lazy"></button>
+          <button class="nx-gallery__thumb" type="button" data-i="6" aria-label="Show image 7"><img src="png/47.png" alt="" loading="lazy"></button>
+          <button class="nx-gallery__thumb" type="button" data-i="7" aria-label="Show image 8"><img src="png/49.png" alt="" loading="lazy"></button>
+          <button class="nx-gallery__thumb" type="button" data-i="8" aria-label="Show image 9"><img src="png/50.png" alt="" loading="lazy"></button>
+          <button class="nx-gallery__thumb" type="button" data-i="9" aria-label="Show image 10"><img src="png/51.png" alt="" loading="lazy"></button>
+        </div>
+      </div>
+
+      <!-- info -->
+      <div class="nx-pd__info nx-reveal" style="--d:1">
+        <p class="nx-eyebrow nx-pd__eyebrow">Presentation Box &middot; Multi Insert &ndash; Gemstones</p>
+        <h1 class="nx-pd__title" data-product-name>3&Prime; Box</h1>
+        <!-- Price shown in USD -- converted from the real INR catalogue price
+             (₹2,200) at an estimated ~83 INR/$1 rate, per client instruction
+             2026-09-18. Flagged for the client to confirm with real USD list
+             pricing before go-live; replace the value directly if so. -->
+        <p class="nx-pd__price"><b>$27</b> <em>Per box · Buy one, or save on bulk orders</em></p>
+        <p class="nx-pd__intro">The Nexora 3-inch box is a multi-insert gemstone box: four individual compartments hold stones side by side beneath a transparent membrane lid, so a set can be presented &mdash; and shipped &mdash; together. Coin and microchip insert editions are also available.</p>
+
+        <div class="nx-pd__qty">
+          <label for="nx-qty-select-3in">Quantity</label>
+          <select id="nx-qty-select-3in" data-qty-select>
+            <option value="1" selected>1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="6">6</option>
+            <option value="12">12</option>
+            <option value="24">24</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+            <option value="200">200</option>
+            <option value="500">500</option>
+          </select>
+        </div>
+        <div class="nx-variant" data-variant="Box type">
+          <span class="nx-variant__label">Box type: <b data-variant-value>Gemstone</b></span>
+          <div class="nx-variant__opts">
+            <button class="nx-opt is-active" type="button">Gemstone</button>
+            <button class="nx-opt" type="button">Coin</button>
+            <button class="nx-opt" type="button">Microchip</button>
+          </div>
+        </div>
+
+        <!-- LIVE FORM: WordPress Contact Form 7 — "PRODUCT SPECIFICATION FORM"
+             (id=ee84683), shared across all 4 product pages. Embedded inline
+             (NOT a popup) per client instruction 2026-09-18 -- the form
+             itself contains exactly Membrane / Upload Logo / Suitable For
+             plus its own Submit button; CF7 handles the AJAX submit itself,
+             same as every other CF7 form on this site. See
+             forms/product-specification-form.cf7.txt for the field/CSS
+             reference this was built from -- keep the live CF7 form's field
+             names (membrane, logo, suitable-for[], product) matching that
+             reference or the pill styling below and the hidden "product"
+             value set by this page's JS won't line up. -->
+        <div class="nx-spec-embed nx-reveal" style="--d:1"><div class="wpcf7"><form class="wpcf7-form" novalidate>
+<style>
+/* choice pills for the Membrane radio + Suitable-for checkboxes -- CF7
+   wraps each option in <span class="wpcf7-list-item"><label>...</label> */
+.wpcf7-form-control.wpcf7-radio,.wpcf7-form-control.wpcf7-checkbox{display:flex!important;flex-wrap:wrap!important;gap:8px!important;}
+/* Suitable for (2026-09-18): "nx-suitable" is added via the [checkbox ...
+   class:nx-suitable ...] tag option below, so this -- not the generic rule
+   above -- targets just that one group. grid-auto-flow:column forces
+   exactly 2 rows no matter how many pills there are (flex-wrap can't
+   guarantee a row count); pills stay single-line so the 2 rows stay a
+   uniform height, and the strip scrolls horizontally if it can't all fit. */
+.wpcf7-checkbox.nx-suitable{display:grid!important;grid-auto-flow:column!important;grid-template-rows:repeat(2,auto)!important;gap:8px!important;overflow-x:auto!important;padding-bottom:2px!important;flex-wrap:initial!important;}
+.nx-suitable .wpcf7-list-item label{white-space:nowrap!important;}
+.nx-field--row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:13px!important;align-items:center!important;}
+@media (max-width:420px){ .nx-field--row{grid-template-columns:1fr!important;} }
+.wpcf7-radio .wpcf7-list-item,.wpcf7-checkbox .wpcf7-list-item{margin:0!important;}
+.wpcf7-radio .wpcf7-list-item label,.wpcf7-checkbox .wpcf7-list-item label{
+  display:inline-flex!important;align-items:center!important;gap:.5em!important;
+  padding:9px 14px!important;border:1px solid var(--nx-border)!important;
+  font-size:12px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:var(--nx-ink-70)!important;
+  margin:0!important;cursor:pointer!important;
+  transition:background-color .25s,border-color .25s,color .25s!important;
+}
+.wpcf7-radio .wpcf7-list-item input,.wpcf7-checkbox .wpcf7-list-item input{margin:0!important;accent-color:var(--nx-ink)!important;}
+.wpcf7-radio .wpcf7-list-item label:hover,.wpcf7-checkbox .wpcf7-list-item label:hover{border-color:var(--nx-ink)!important;color:var(--nx-ink)!important;}
+.wpcf7-radio .wpcf7-list-item label:has(input:checked),.wpcf7-checkbox .wpcf7-list-item label:has(input:checked){border-color:var(--nx-ink)!important;color:var(--nx-ink)!important;background:var(--nx-border-soft)!important;}
+.wpcf7-form-control.wpcf7-file{font-size:12px!important;color:var(--nx-ink-70)!important;}
+.wpcf7-form-control.wpcf7-text{width:100%!important;background:var(--nx-surface)!important;border:1px solid var(--nx-border)!important;padding:12px 14px!important;font:inherit!important;font-size:13px!important;color:var(--nx-ink)!important;}
+.wpcf7-form-control.wpcf7-text:focus{outline:none!important;border-color:var(--nx-ink)!important;}
+.nx-field__hint{display:block!important;margin-top:6px!important;font-size:11.5px!important;color:var(--nx-ink-45)!important;text-transform:none!important;letter-spacing:0!important;}
+.wpcf7-response-output{margin:10px 0 0!important;border:0!important;padding:0!important;font-size:12px!important;color:var(--nx-ink-70)!important;}
+.wpcf7-not-valid-tip{display:block!important;font-size:11px!important;color:#b23b2e!important;margin-top:4px!important;}
+.wpcf7 input.wpcf7-submit{width:auto!important;margin-top:4px!important;padding:10px 20px!important;font-size:10.5px!important;font-weight:600!important;letter-spacing:.16em!important;text-transform:uppercase!important;background:transparent!important;color:var(--nx-ink)!important;border:1px solid var(--nx-border)!important;cursor:pointer!important;transition:background-color .35s var(--nx-ease),color .35s var(--nx-ease),border-color .35s!important;}
+.wpcf7 input.wpcf7-submit:hover,.wpcf7 input.wpcf7-submit:focus-visible{background:var(--nx-ink)!important;color:#fff!important;border-color:var(--nx-ink)!important;}
+.wpcf7-spinner{margin-left:8px!important;}
+</style>
+<input type="hidden" name="product" value="">
+<p><label>Membrane</label><span class="wpcf7-form-control wpcf7-radio"><span class="wpcf7-list-item first"><label><input type="radio" name="membrane" value="Top" checked><span class="wpcf7-list-item-label">Top</span></label></span><span class="wpcf7-list-item last"><label><input type="radio" name="membrane" value="Both"><span class="wpcf7-list-item-label">Both</span></label></span></span></p>
+<p><label>Add your branding (optional)</label><span class="nx-field--row"><span class="wpcf7-form-control-wrap"><input type="file" name="logo" class="wpcf7-form-control wpcf7-file" accept=".jpg,.jpeg,.png,.pdf,.ai,.eps"></span> <span class="wpcf7-form-control-wrap"><input type="text" name="brand-name" class="wpcf7-form-control wpcf7-text" placeholder="Brand name"></span></span><span class="nx-field__hint">We'll apply your logo to the box during production &mdash; placement and printing options are confirmed with your quote.</span></p>
+<p><label>Suitable for</label><span class="wpcf7-form-control wpcf7-checkbox nx-suitable"><span class="wpcf7-list-item first"><label><input type="checkbox" name="suitable-for[]" value="Gemstones"><span class="wpcf7-list-item-label">Gemstones</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="suitable-for[]" value="Jewelry"><span class="wpcf7-list-item-label">Jewelry</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="suitable-for[]" value="Electronics"><span class="wpcf7-list-item-label">Electronics</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="suitable-for[]" value="Luxury Goods"><span class="wpcf7-list-item-label">Luxury Goods</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="suitable-for[]" value="Collectibles"><span class="wpcf7-list-item-label">Collectibles</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="suitable-for[]" value="Coins &amp; Collectibles"><span class="wpcf7-list-item-label">Coins &amp; Collectibles</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="suitable-for[]" value="Small Electronics"><span class="wpcf7-list-item-label">Small Electronics</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="suitable-for[]" value="Microchips &amp; Components"><span class="wpcf7-list-item-label">Microchips &amp; Components</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="suitable-for[]" value="Collectible Coins"><span class="wpcf7-list-item-label">Collectible Coins</span></label></span><span class="wpcf7-list-item last"><label><input type="checkbox" name="suitable-for[]" value="Designer Accessories"><span class="wpcf7-list-item-label">Designer Accessories</span></label></span></span></p>
+<p><input type="submit" class="wpcf7-form-control wpcf7-submit" value="Submit Your Product Specification"></p>
+</form></div></div>
+
+        <div class="nx-pd__actions">
+          <form class="cart nx-cart-form" action="" method="post" enctype="multipart/form-data" data-product-id="442">
+            <input type="hidden" name="add-to-cart" value="442">
+            <input type="hidden" name="quantity" value="1" class="qty" data-cart-qty>
+            <button class="nx-btn nx-btn--primary single_add_to_cart_button button alt add-to-cart-btn" type="submit" name="add-to-cart" value="442"><span>Add to Cart</span></button>
+          </form>
+          <button class="nx-btn nx-btn--secondary" type="button" data-open-inquiry><span>Talk to Us</span></button>
+        </div>
+        <p class="nx-cart__msg" role="status" aria-live="polite" data-cart-msg></p>
+
+        <div class="nx-pd__qty-actions">
+          <a class="nx-btn nx-btn--secondary nx-btn--sm" href="order-a-sample.html"><span>Order a Sample</span></a>
+          <a class="nx-btn nx-btn--secondary nx-btn--sm" href="custom-size.html"><span>Custom Product</span></a>
+          <a class="nx-btn nx-btn--secondary nx-btn--sm" href="bulk-orders.html"><span>Bulk Pricing</span></a>
+        </div>
+
+        <div class="nx-pd__trust">
+          <span>Buy a single box or in bulk</span>
+          <span>Custom branding available</span>
+          <span>Samples available</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===================== FEATURES ===================== -->
+  <section class="nx-section nx-block">
+    <div class="nx-container">
+      <div class="nx-sec-head nx-reveal">
+        <p class="nx-eyebrow">Key features</p>
+        <h2 class="nx-h2">Built for display and protection</h2>
+      </div>
+      <ul class="nx-feat__list nx-reveal" style="--d:1">
+        <li class="nx-feat__item"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Premium velvet inserts with precision recesses</li>
+        <li class="nx-feat__item"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Transparent membrane display lid</li>
+        <li class="nx-feat__item"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Four-compartment insert for gemstones (gemstone edition)</li>
+        <li class="nx-feat__item"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Coin and single-microchip insert editions available</li>
+        <li class="nx-feat__item"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Durable, reusable construction</li>
+        <li class="nx-feat__item"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Membrane lid keeps each stone in its own compartment</li>
+        <li class="nx-feat__item"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Custom logo printing available</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ===================== SPECIFICATIONS ===================== -->
+  <section class="nx-section nx-block">
+    <div class="nx-container">
+      <div class="nx-sec-head nx-reveal">
+        <p class="nx-eyebrow">Specifications</p>
+        <h2 class="nx-h2">The detail</h2>
+      </div>
+      <div class="nx-spec nx-reveal" style="--d:1">
+        <div class="nx-spec__row"><span class="nx-spec__k">Size</span><span class="nx-spec__v">3 &times; 3 &times; 1.5 in</span></div>
+        <div class="nx-spec__row"><span class="nx-spec__k">Lid &amp; base</span><span class="nx-spec__v">Crystal-clear, transparent</span></div>
+        <div class="nx-spec__row"><span class="nx-spec__k">Compartments</span><span class="nx-spec__v">Four (gemstone and coin editions); one (microchip edition)</span></div>
+        <div class="nx-spec__row"><span class="nx-spec__k">Insert options</span><span class="nx-spec__v">Gemstone, coin or microchip velvet inserts</span></div>
+        <div class="nx-spec__row"><span class="nx-spec__k">Membrane</span><span class="nx-spec__v">Top only, or top and base</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== MATERIAL BENEFITS ===================== -->
+  <section class="nx-section nx-block">
+    <div class="nx-container">
+      <div class="nx-sec-head nx-reveal">
+        <p class="nx-eyebrow">Material benefits</p>
+        <h2 class="nx-h2">Why it performs</h2>
+      </div>
+      <div class="nx-ben__grid nx-reveal" style="--d:1">
+        <div class="nx-ben"><b>Protection</b><span>A transparent membrane holds the piece in place, so it doesn&rsquo;t shift during handling or transit.</span></div>
+        <div class="nx-ben"><b>Presentation</b><span>A crystal-clear lid and base show the piece from every angle without opening the box.</span></div>
+        <div class="nx-ben"><b>Reusable</b><span>A durable hinged lid made for repeated opening, display and long-term storage.</span></div>
+        <div class="nx-ben"><b>Branding</b><span>Add your logo to the box for retail, gifting or client presentations.</span></div>
+        <div class="nx-ben"><b>Secure fit</b><span>Each insert is sized to its piece, so it sits snugly without movement.</span></div>
+        <div class="nx-ben"><b>Any quantity</b><span>Buy a single box online, or request bulk pricing for larger orders.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STANDARD INQUIRIES ===================== -->
+  <section class="nx-section nx-block">
+    <div class="nx-container">
+      <div class="nx-sec-head nx-reveal">
+        <p class="nx-eyebrow">Standard inquiries</p>
+        <h2 class="nx-h2">Shipping, service &amp; duties</h2>
+      </div>
+      <div class="nx-acc nx-reveal" style="--d:1">
+        <div class="nx-acc__item">
+          <button class="nx-acc__q" type="button" aria-expanded="false">Shipping timeframe<span class="nx-acc__icon" aria-hidden="true"></span></button>
+          <div class="nx-acc__a"><div class="nx-acc__a-inner"><p>Domestic orders are typically fulfilled within 48 hours. International orders usually take 7&ndash;14 business days depending on customs clearance.</p></div></div>
+        </div>
+        <div class="nx-acc__item">
+          <button class="nx-acc__q" type="button" aria-expanded="false">Warranty &amp; service<span class="nx-acc__icon" aria-hidden="true"></span></button>
+          <div class="nx-acc__a"><div class="nx-acc__a-inner"><p>Nexora boxes are built for reusable, long-term display. For service, replacement or defect queries, contact our team with your order details.</p></div></div>
+        </div>
+        <div class="nx-acc__item">
+          <button class="nx-acc__q" type="button" aria-expanded="false">Customs &amp; duties<span class="nx-acc__icon" aria-hidden="true"></span></button>
+          <div class="nx-acc__a"><div class="nx-acc__a-inner"><p>International customers are responsible for any import duties, taxes or customs charges levied by the destination country.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== RELATED PRODUCTS ===================== -->
+  <section class="nx-section nx-related">
+    <div class="nx-container">
+      <div class="nx-sec-head nx-reveal">
+        <p class="nx-eyebrow">More from Nexora</p>
+        <h2 class="nx-h2">Other boxes</h2>
+      </div>
+      <div class="nx-related__grid">
+        <a class="nx-rel-card nx-reveal" style="--d:0" href="product-1-inch-gemstone-box.html">
+          <span class="nx-rel-card__media"><img src="png/06.png" alt="Nexora 1-inch gemstone box" loading="lazy" decoding="async"></span>
+          <span class="nx-rel-card__body">
+            <span class="nx-rel-card__name">1&Prime; Box</span>
+            <span class="nx-rel-card__foot"><span>From $7</span><span class="nx-link">View <i class="nx-btn__arrow">&rarr;</i></span></span>
+          </span>
+        </a>
+        <a class="nx-rel-card nx-reveal" style="--d:1" href="product-2-inch-box.html">
+          <span class="nx-rel-card__media"><img src="png/23.png" alt="Nexora 2-inch box" loading="lazy" decoding="async"></span>
+          <span class="nx-rel-card__body">
+            <span class="nx-rel-card__name">2&Prime; Box</span>
+            <span class="nx-rel-card__foot"><span>From $11</span><span class="nx-link">View <i class="nx-btn__arrow">&rarr;</i></span></span>
+          </span>
+        </a>
+        <a class="nx-rel-card nx-reveal" style="--d:2" href="product-4-25-jewelry-box.html">
+          <span class="nx-rel-card__media"><img src="png/56.png" alt="Nexora 4.25-inch box holding a pendant necklace" loading="lazy" decoding="async"></span>
+          <span class="nx-rel-card__body">
+            <span class="nx-rel-card__name">4.25&Prime; Box</span>
+            <span class="nx-rel-card__foot"><span>From $27</span><span class="nx-link">View <i class="nx-btn__arrow">&rarr;</i></span></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== CONTACT BAND ===================== -->
+  <section class="nx-section nx-contact-band">
+    <div class="nx-container">
+      <p class="nx-eyebrow">Ready to order</p>
+      <h2 class="nx-h2">Get a quote for this box</h2>
+      <p>Tell us the insert, quantity and any branding &mdash; we will confirm spec, pricing and lead time.</p>
+      <div class="nx-contact-band__row">
+        <button class="nx-btn nx-btn--ghost-dark" type="button" data-open-inquiry><span>Inquire Now</span></button>
+        <a class="nx-btn nx-btn--ghost-dark" href="contact.html"><span>Contact Us</span></a>
+      </div>
+    </div>
+  </section>
+
+
+<!-- ===================== INQUIRY MODAL ===================== -->
+<div class="nx-modal" id="nx-inquiry" role="dialog" aria-modal="true" aria-labelledby="nx-inq-title" hidden>
+  <div class="nx-modal__panel">
+    <button class="nx-modal__close" type="button" aria-label="Close">&times;</button>
+    <p class="nx-modal__eyebrow">Product inquiry</p>
+    <p class="nx-modal__title" id="nx-inq-title">Talk to Us</p>
+    <form class="nx-inq__form" novalidate>
+      <div class="nx-field">
+        <label for="nx-inq-product">Product</label>
+        <input type="text" id="nx-inq-product" name="product" readonly value="Nexora 3&quot; Box">
+      </div>
+      <div class="nx-field">
+        <label for="nx-inq-config">Configuration</label>
+        <input type="text" id="nx-inq-config" name="configuration" readonly value="">
+      </div>
+      <div class="nx-field--row">
+        <div class="nx-field">
+          <label for="nx-inq-name">Your name</label>
+          <input type="text" id="nx-inq-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="nx-field">
+          <label for="nx-inq-qty">Quantity (approx.)</label>
+          <input type="text" id="nx-inq-qty" name="quantity" inputmode="numeric" placeholder="e.g. 250">
+        </div>
+      </div>
+      <div class="nx-field--row">
+        <div class="nx-field">
+          <label for="nx-inq-email">Email</label>
+          <input type="email" id="nx-inq-email" name="email" autocomplete="email" required>
+        </div>
+        <div class="nx-field">
+          <label for="nx-inq-phone">Phone</label>
+          <input type="tel" id="nx-inq-phone" name="phone" autocomplete="tel">
+        </div>
+      </div>
+      <div class="nx-field">
+        <label for="nx-inq-msg">Message</label>
+        <textarea id="nx-inq-msg" name="message" placeholder="Branding, deadlines, questions..."></textarea>
+      </div>
+      <button class="nx-btn nx-btn--primary nx-modal__submit" type="submit"><span>Send Inquiry</span></button>
+      <p class="nx-modal__msg" role="status" aria-live="polite"></p>
+      <p class="nx-modal__alt">Prefer to talk? Email <a href="mailto:info@nexorapackaging.com">info@nexorapackaging.com</a>, or use the <a href="contact.html">contact page</a>.</p>
+    </form>
+    
+  </div>
+</div>
+
+</div><!-- /.nexora-product -->
+
+<script>
+(function () {
+  "use strict";
+  var root = document.querySelectorAll('.nexora-product');
+  root = root[root.length - 1];
+  if (!root || root.dataset.nxInit === '1') return;
+  /* CF7 -> Thank You redirect (2026-09-17): once the PRODUCT INQUIRY FORM
+     (id=06dc882, shared by all 4 product pages) succeeds, send the visitor
+     to the shared thank-you page instead of CF7's own inline success
+     message. REPLACE the URL below if the WordPress "thank-you" page's live
+     slug differs from "/thank-you/". */
+  document.addEventListener('wpcf7mailsent', function (e) {
+    if (e.detail && (String(e.detail.contactFormId) === '06dc882' || String(e.detail.contactFormId) === 'ee84683')) {
+      window.location.href = 'thank-you.html';
+    }
+  }, false);
+  root.dataset.nxInit = '1';
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var doc = document;
+
+  /* ADD TO CART (2026-09-18): a real WooCommerce-standard <form class="cart">
+     (NOT a shortcode) so it renders correctly regardless of whether this
+     widget processes shortcodes -- then intercepted here and posted
+     straight to WooCommerce's own AJAX endpoint (?wc-ajax=add_to_cart), so
+     it also doesn't depend on guessing whether the theme/Elementor
+     auto-binds AJAX add-to-cart. Shows a real on-page success/error message
+     either way. Falls back to a normal full-page form submit if JS is
+     unavailable (WooCommerce still processes plain "add-to-cart" POSTs).
+     REQUIRES: WooCommerce active. Product ID "442" is CONFIRMED real
+     (client verified against wp-admin Products list, 2026-09-17) -- no ID
+     swap needed. */
+  (function () {
+    var form = root.querySelector('.nx-cart-form');
+    if (!form) return;
+    var msg = root.querySelector('[data-cart-msg]');
+    var btn = form.querySelector('.add-to-cart-btn');
+    var btnLabel = btn ? btn.querySelector('span') : null;
+    var btnDefaultText = btnLabel ? btnLabel.textContent : '';
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var productId = form.getAttribute('data-product-id');
+
+      if (btn) { btn.setAttribute('disabled', 'disabled'); }
+      if (btnLabel) { btnLabel.textContent = 'Adding...'; }
+      if (msg) { msg.className = 'nx-cart__msg'; msg.innerHTML = ''; }
+
+      var qtyEl = form.querySelector('[data-cart-qty]');
+
+      var body = new URLSearchParams();
+      body.set('product_id', productId);
+      body.set('quantity', qtyEl ? qtyEl.value : '1');
+
+      fetch('index.html?wc-ajax=add_to_cart', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      })
+        .then(function (res) {
+          return res.text().then(function (text) { return { status: res.status, ok: res.ok, text: text }; });
+        })
+        .then(function (r) {
+          var data = null;
+          try { data = JSON.parse(r.text); } catch (parseErr) {}
+          if (!r.ok || !data || data.error) {
+            var detail = (data && typeof data.error === 'string') ? data.error
+              : (r.text ? r.text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 180) : '');
+            throw new Error(detail || ('HTTP ' + r.status));
+          }
+          if (msg) {
+            msg.className = 'nx-cart__msg is-success is-visible';
+            msg.innerHTML = 'Added to your cart.<span class="nx-cart__msg__row">' +
+              '<a class="nx-btn nx-btn--secondary" href="#nx-demo-only"><span>View Cart</span></a>' +
+              '<a class="nx-btn nx-btn--primary" href="#nx-demo-only"><span>Checkout</span></a>' +
+              '</span>';
+          }
+        })
+        .catch(function (err) {
+          if (msg) {
+            msg.className = 'nx-cart__msg is-error is-visible';
+            msg.textContent = 'Could not add this to the cart -- ' + (err && err.message ? err.message : 'unknown error') + '.';
+          }
+        })
+        .then(function () {
+          if (btn) { btn.removeAttribute('disabled'); }
+          if (btnLabel) { btnLabel.textContent = btnDefaultText; }
+        });
+    });
+  })();
+
+  /* quantity dropdown -> Add to Cart hidden quantity field (2026-09-18) */
+  (function () {
+    var select = root.querySelector('[data-qty-select]');
+    var qtyEl = root.querySelector('[data-cart-qty]');
+    if (!select || !qtyEl) return;
+    select.addEventListener('change', function () { qtyEl.value = select.value; });
+  })();
+
+  /* reveal */
+  (function () {
+    var els = root.querySelectorAll('.nx-reveal');
+    if (!('IntersectionObserver' in window) || reduceMotion) {
+      els.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* gallery */
+(function () {
+  var g = root.querySelector('[data-gallery]');
+  if (!g) return;
+  var mains = g.querySelectorAll('.nx-gallery__main img');
+  var thumbs = g.querySelectorAll('.nx-gallery__thumb');
+  var prev = g.querySelector('[data-prev]');
+  var next = g.querySelector('[data-next]');
+  var current = 0;
+
+  function goTo(i) {
+    current = (i + mains.length) % mains.length;
+    mains.forEach(function (m, mi) { m.classList.toggle('is-active', mi === current); });
+    thumbs.forEach(function (t, ti) { t.classList.toggle('is-active', ti === current); });
+  }
+
+  thumbs.forEach(function (t) {
+    t.addEventListener('click', function () { goTo(+t.getAttribute('data-i')); });
+  });
+  if (prev) prev.addEventListener('click', function () { goTo(current - 1); });
+  if (next) next.addEventListener('click', function () { goTo(current + 1); });
+  g.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+    if (e.key === 'ArrowRight') goTo(current + 1);
+  });
+})();
+
+  /* variants (Membrane / Box type = single-select; Suitable for =
+     multi-select via data-multi-select, customer picks every category that
+     applies -- their picks are included in the Inquiry form's
+     "Configuration" field) */
+  var variantState = {};
+  (function () {
+    var groups = root.querySelectorAll('[data-variant]');
+    groups.forEach(function (grp) {
+      var key = grp.getAttribute('data-variant');
+      var multi = grp.hasAttribute('data-multi-select');
+      var valEl = grp.querySelector('[data-variant-value]');
+      var opts = grp.querySelectorAll('.nx-opt');
+      function readState() {
+        if (multi) {
+          var picked = [];
+          opts.forEach(function (o) { if (o.classList.contains('is-active')) picked.push(o.textContent.trim()); });
+          return picked.join(', ');
+        }
+        return (grp.querySelector('.nx-opt.is-active') || opts[0]).textContent.trim();
+      }
+      variantState[key] = readState();
+      opts.forEach(function (o) {
+        o.addEventListener('click', function () {
+          if (multi) {
+            o.classList.toggle('is-active');
+          } else {
+            opts.forEach(function (x) { x.classList.remove('is-active'); });
+            o.classList.add('is-active');
+          }
+          variantState[key] = readState();
+          if (valEl) valEl.textContent = variantState[key];
+          syncConfig();
+        });
+      });
+    });
+  })();
+  function configString() {
+    return Object.keys(variantState).map(function (k) { return k + ': ' + variantState[k]; }).join('  |  ');
+  }
+  function syncConfig() {
+    var f = doc.getElementById('nx-inq-config');
+    if (f) f.value = configString();
+  }
+  syncConfig();
+
+  /* accordion */
+  (function () {
+    root.querySelectorAll('.nx-acc__item').forEach(function (item, i) {
+      var btn = item.querySelector('.nx-acc__q');
+      if (i === 0) { item.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
+      btn.addEventListener('click', function () {
+        var open = item.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+  })();
+
+  /* inquiry modal */
+  (function () {
+    var modal = doc.getElementById('nx-inquiry');
+    if (!modal) return;
+    var panel = modal.querySelector('.nx-modal__panel');
+    var closeBtn = modal.querySelector('.nx-modal__close');
+    var opensAt = root.querySelectorAll('[data-open-inquiry]');
+    var lastFocus = null;
+    /* Static per this product page — the "Product" field on the shared CF7
+       form (id=06dc882) is blank by default, so it's set here on open(). */
+    var PRODUCT_LABEL = 'Nexora 3" Box';
+
+    function open() {
+      lastFocus = doc.activeElement;
+      syncConfig();
+      var productEl = doc.getElementById('nx-inq-product');
+      if (productEl) productEl.value = PRODUCT_LABEL;
+      modal.hidden = false;
+      requestAnimationFrame(function () { modal.classList.add('is-open'); });
+      doc.body.style.overflow = 'hidden';
+      setTimeout(function () { var nameEl = doc.getElementById('nx-inq-name'); if (nameEl) nameEl.focus(); }, 60);
+      doc.addEventListener('keydown', onKey);
+    }
+    function close() {
+      modal.classList.remove('is-open');
+      doc.body.style.overflow = '';
+      doc.removeEventListener('keydown', onKey);
+      setTimeout(function () { modal.hidden = true; }, 320);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') {
+        var f = panel.querySelectorAll('button,input,textarea,a[href]');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }
+    opensAt.forEach(function (b) { b.addEventListener('click', open); });
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    /* Submission is now handled by Contact Form 7 (id=06dc882) itself. */
+  })();
+
+  /* product specification form (2026-09-18): embedded inline now, not a
+     popup -- CF7 (id=ee84683) handles its own AJAX submit/validation like
+     every other CF7 form on this site (see wpcf7mailsent above). Only thing
+     this page's JS still needs to do is set the hidden "product" field,
+     since one shared CF7 form can't carry a different default per page on
+     its own. Scoped to .nx-spec-embed specifically since the OTHER CF7 form
+     on this page (Product Inquiry) also has a field named "product". */
+  (function () {
+    var productEl = root.querySelector('.nx-spec-embed input[name="product"]');
+    if (productEl) productEl.value = 'Nexora 3" Box';
+  })();
+})();
+</script>
+
+<!-- ============================================================= -->
+<!-- ====  NEXORA — PRODUCT: 3" MICROCHIP BOX  ·  COPY BLOCK END  ==== -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- ====  NEXORA — SITE FOOTER  ·  COPY BLOCK START           ==== -->
+<!-- ====  Paste everything between START and END into the       ==== -->
+<!-- ====  WordPress theme's FOOTER template part (NOT into any   ==== -->
+<!-- ====  individual page). Self-contained: CSS + HTML + JS,     ==== -->
+<!-- ====  scoped to .nexora-footer / .nx-*  (no theme collisions).=== -->
+<!-- ============================================================= -->
+<!--
+  2026-09-15: client reported Reviews / White Papers / FAQs / Bulk Orders /
+  Shop by Use Case / Refund Policy / Shipping & Delivery as "not working" in
+  the footer. Fixed — those pages now exist (reviews.html,
+  faq.html, bulk-orders.html, use-cases.html, returns-refunds.html -> live slug
+  /returns-and-refunds/,
+  shipping-delivery.html) so the links now point to their live URLs, assuming
+  the plain slug-matches-filename pattern used by every other page on this
+  site (e.g. about.html -> /about/). VERIFY each slug once published — if any
+  differs, update the href here.
+  2026-09-29: White Papers link removed from the footer per client (not to be
+  linked anywhere on the site).
+
+  2026-09-18: Best Sellers, New Arrivals (dynamic WooCommerce sort views) and
+  Blog (no index built yet) removed from the Shop/Resources columns since
+  none of the three is live yet — re-add once each exists. Brand name +
+  description in the first column now link to the homepage.
+
+  STILL REPLACE before go-live:
+    #nx-terms -> Terms page, once drafted
+  Privacy Policy now points to privacy-policy.html (see that file).
+  Email and address are real: info@nexorapackaging.com / Los Angeles Studio,
+  12906 Telegraph Road, Santa Fe Springs, CA 90670 (confirmed 2026-09-11). Phone is
+  still a placeholder pending client confirmation (see contact.html notes).
+-->
+
+<style>
+/* =====================================================================
+   NEXORA FOOTER — scoped styles
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.nexora-footer{
+  --nx-dark:#030302!important;
+  --nx-on-dark:#FFFFFF!important;
+  --nx-on-dark-70:rgba(255,255,255,.68);
+  --nx-on-dark-45:rgba(255,255,255,.45);
+  --nx-border-soft:rgba(255,255,255,.14)!important;
+  --nx-ease-out:cubic-bezier(.16,1,.3,1)!important;
+
+  background:var(--nx-dark)!important;color:var(--nx-on-dark)!important;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif!important;
+  font-size:13px!important;line-height:1.7!important;
+  -webkit-font-smoothing:antialiased!important;
+}
+.nexora-footer *,.nexora-footer *::before,.nexora-footer *::after{box-sizing:border-box!important;}
+.nexora-footer ul{list-style:none!important;margin:0!important;padding:0!important;}
+.nexora-footer a{color:inherit!important;text-decoration:none!important;}
+.nexora-footer h3,.nexora-footer p{margin:0!important;}
+
+.nx-ftr__container{max-width:1280px!important;margin-inline:auto!important;padding-inline:clamp(20px,5vw,64px)!important;}
+
+.nx-ftr__top{padding-block:clamp(52px,7vw,88px)!important;}
+.nx-ftr__grid{
+  display:grid!important;grid-template-columns:1.3fr repeat(5,1fr)!important;gap:clamp(24px,3vw,40px)!important;align-items:start!important;
+}
+.nexora-footer .nx-ftr__brand-name{font-size:18px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;margin-bottom:14px!important;color:var(--nx-on-dark)!important;}
+.nx-ftr__brand p{color:var(--nx-on-dark-70)!important;max-width:34ch!important;font-size:13px!important;line-height:1.7!important;}
+
+.nx-ftr__col h3{
+  font-size:11px!important;font-weight:600!important;letter-spacing:.18em!important;text-transform:uppercase!important;
+  color:var(--nx-on-dark-45)!important;margin-bottom:18px!important;
+}
+.nx-ftr__col ul{display:flex!important;flex-direction:column!important;gap:11px!important;}
+.nx-ftr__col a{
+  font-size:13px!important;color:var(--nx-on-dark-70)!important;transition:color .3s!important;position:relative!important;
+}
+.nx-ftr__col a:hover{color:#fff!important;}
+
+@media (max-width:900px){
+  .nx-ftr__grid{grid-template-columns:1fr 1fr!important;}
+  .nx-ftr__brand{grid-column:1/-1!important;margin-bottom:8px!important;}
+}
+@media (max-width:520px){
+  .nx-ftr__grid{grid-template-columns:1fr 1fr!important;gap:28px 20px!important;}
+}
+@media (max-width:400px){
+  .nx-ftr__grid{grid-template-columns:1fr!important;}
+}
+
+.nx-ftr__bottom{
+  border-top:1px solid var(--nx-border-soft)!important;
+  padding-block:22px!important;
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+}
+.nx-ftr__copy{font-size:11.5px!important;color:var(--nx-on-dark-45)!important;letter-spacing:.02em!important;}
+.nx-ftr__legal{display:flex!important;flex-wrap:wrap!important;gap:18px!important;}
+.nx-ftr__legal a{font-size:11.5px!important;color:var(--nx-on-dark-45)!important;transition:color .3s!important;}
+.nx-ftr__legal a:hover{color:#fff!important;}
+
+@media (prefers-reduced-motion:reduce){
+  .nexora-footer *,.nexora-footer *::before,.nexora-footer *::after{transition-duration:.001ms!important;}
+}
+</style>
+
+
+<footer class="nexora-footer">
+  <div class="nx-ftr__container nx-ftr__top">
+    <div class="nx-ftr__grid">
+
+      <div class="nx-ftr__brand">
+        <a href="index.html">
+          <p class="nx-ftr__brand-name">Nexora Packaging</p>
+          <p>Presentation and protective packaging engineered around the product it's built to hold.</p>
+        </a>
+      </div>
+
+      <div class="nx-ftr__col">
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="shop.html">All Products</a></li>
+          <li><a href="industries.html">Shop by Industry</a></li>
+          <li><a href="use-cases.html">Shop by Use Case</a></li>
+        </ul>
+      </div>
+
+      <div class="nx-ftr__col">
+        <h3>Custom Packaging</h3>
+        <ul>
+          <li><a href="custom-size.html">Custom Solutions</a></li>
+          <li><a href="bulk-orders.html">Bulk Orders</a></li>
+        </ul>
+      </div>
+
+      <div class="nx-ftr__col">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="faq.html">FAQs</a></li>
+        </ul>
+      </div>
+
+      <div class="nx-ftr__col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+      </div>
+
+      <div class="nx-ftr__col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:info@nexorapackaging.com">info@nexorapackaging.com</a></li>
+          <li><a href="https://maps.google.com/?cid=3968984403252946597&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF&amp;hl=en&amp;gl=IN&amp;source=embed" target="_blank" rel="noopener">Los Angeles Studio<br>12906 Telegraph Road<br>Santa Fe Springs, CA 90670</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nx-ftr__container">
+    <div class="nx-ftr__bottom">
+      <p class="nx-ftr__copy">&copy; <span data-nx-year></span> Nexora Packaging. All rights reserved.</p>
+      <nav class="nx-ftr__legal" aria-label="Policies">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="returns-refunds.html">Refund Policy</a>
+        <a href="shipping-delivery.html">Shipping &amp; Delivery</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  "use strict";
+  var y = document.querySelector('.nexora-footer [data-nx-year]');
+  if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
+
+<!-- ============================================================= -->
+<!-- ====  NEXORA — SITE FOOTER  ·  COPY BLOCK END             ==== -->
+<!-- ============================================================= -->
+
+<!-- DEMO PREVIEW ONLY (not part of the WordPress build) -->
+<style>
+.nx-demo-toast{position:fixed!important;left:50%!important;bottom:24px!important;transform:translate(-50%,20px)!important;z-index:2147483647!important;max-width:min(92vw,520px)!important;padding:14px 20px!important;background:#030302!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)!important;font:500 13px/1.5 Inter,Arial,sans-serif!important;letter-spacing:.02em!important;text-align:center!important;box-shadow:0 18px 40px -12px rgba(0,0,0,.45)!important;opacity:0!important;pointer-events:none!important;transition:opacity .3s,transform .3s!important;}
+.nx-demo-toast.is-on{opacity:1!important;transform:translate(-50%,0)!important;}
+</style>
+<script>
+(function(){
+  var t,timer;
+  function toast(msg){
+    if(!t){t=document.createElement('div');t.className='nx-demo-toast';t.setAttribute('role','status');document.body.appendChild(t);}
+    t.textContent=msg;t.classList.add('is-on');clearTimeout(timer);timer=setTimeout(function(){t.classList.remove('is-on');},4200);
+  }
+  document.addEventListener('submit',function(e){
+    var f=e.target;e.preventDefault();e.stopImmediatePropagation();
+    if(f.classList.contains('cart')){toast('Demo preview: on the live website this adds the box to your cart.');return;}
+    if(f.matches('[data-nx-search-form]')){toast('Demo preview: search works on the live website.');return;}
+    toast('Demo preview: on the live website this form is sent to the Nexora team.');
+  },true);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#nx-demo-only"]');
+    if(a){e.preventDefault();toast('Demo preview: cart, checkout and account work on the live website.');}
+  },true);
+})();
+</script>
+</body>
+</html>

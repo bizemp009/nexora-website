@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nexora Packaging — Why Nexora</title>
+</head>
+<body style="margin:0;background:#FCF9F8">
+
+<!-- ============================================================= -->
+<!-- ====  NEXORA — SITE NAVBAR  ·  COPY BLOCK START           ==== -->
+<!-- ====  Paste everything between START and END into the       ==== -->
+<!-- ====  WordPress theme's HEADER template part (NOT into any   ==== -->
+<!-- ====  individual page). Self-contained: CSS + HTML + JS,     ==== -->
+<!-- ====  scoped to .nexora-navbar / .nx-*  (no theme collisions).===  -->
+<!-- ============================================================= -->
+<!--
+  2026-09-15: client reported "Resources" and the search icon as "not working".
+  Fixed — Resources now points to faq.html's live URL (the most complete
+  resources-type page currently built; repoint to a dedicated Resources hub
+  if/when Blog + White Papers + FAQ get a combined landing page). Search is
+  now a real functioning control: click the icon to reveal an inline search
+  box that submits to WordPress's built-in search (?s=query) — no dedicated
+  results page needed, WordPress serves its default search-results template.
+
+  REPLACE before go-live:
+    #nx-account          -> Shopify / WooCommerce account URL (dynamic: show avatar/name when logged in)
+    #nx-cart             -> Shopify / WooCommerce cart URL (dynamic: show live item count badge)
+    #nx-quote            -> Get a Custom Quote URL (custom quote form / page)
+  DEV: wire cart count + account state to your store platform. Keep header
+  sticky if the theme supports it (already sticky here via position:sticky).
+-->
+
+<style>
+/* =====================================================================
+   NEXORA NAVBAR — scoped styles
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.nexora-navbar{
+  --nx-bg:#FCF9F8!important;
+  --nx-ink:#030302!important;
+  --nx-ink-70:rgba(3,3,2,.66);
+  --nx-ink-45:rgba(3,3,2,.45);
+  --nx-border:#D3CEC5!important;
+  --nx-border-soft:rgba(211,206,197,.55)!important;
+  --nx-dark:#030302!important;
+  --nx-ease:cubic-bezier(.6,0,.2,1)!important;
+  --nx-ease-out:cubic-bezier(.16,1,.3,1)!important;
+
+  position:sticky!important;top:0!important;z-index:999!important;
+  background:var(--nx-bg)!important;
+  border-bottom:1px solid var(--nx-border-soft)!important;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif!important;
+  color:var(--nx-ink)!important;
+  -webkit-font-smoothing:antialiased!important;
+}
+.nexora-navbar *,.nexora-navbar *::before,.nexora-navbar *::after{box-sizing:border-box!important;}
+.nexora-navbar ul{list-style:none!important;margin:0!important;padding:0!important;}
+.nexora-navbar a{color:inherit!important;text-decoration:none!important;}
+.nexora-navbar button{font:inherit!important;color:inherit!important;background:none!important;border:0!important;cursor:pointer!important;}
+.nexora-navbar svg{display:block!important;}
+
+.nx-nav__bar{
+  max-width:1400px!important;margin-inline:auto!important;
+  padding-inline:clamp(20px,5vw,48px)!important;
+  height:76px!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;
+}
+.nx-nav__logo{
+  flex:none!important;
+  display:flex!important;align-items:center!important;
+}
+.nx-nav__logo img{
+  display:block!important;height:34px!important;width:auto!important;
+}
+.nx-nav__links{
+  display:flex!important;align-items:center!important;gap:clamp(18px,2.2vw,34px)!important;
+  flex:1!important;justify-content:center!important;
+}
+.nx-nav__links a{
+  font-size:10.5px!important;font-weight:600!important;letter-spacing:.1em!important;text-transform:uppercase!important;
+  padding-block:6px!important;position:relative!important;white-space:nowrap!important;
+}
+.nx-nav__links a::after{
+  content:""!important;position:absolute!important;left:0!important;bottom:0!important;width:100%!important;height:1px!important;background:var(--nx-ink)!important;
+  transform:scaleX(0)!important;transform-origin:right!important;transition:transform .4s var(--nx-ease-out)!important;
+}
+.nx-nav__links a:hover::after,.nx-nav__links a:focus-visible::after{transform:scaleX(1)!important;transform-origin:left!important;}
+
+.nx-nav__actions{display:flex!important;align-items:center!important;gap:18px!important;flex:none!important;}
+.nx-nav__icon{
+  width:22px!important;height:22px!important;display:grid!important;place-items:center!important;position:relative!important;
+  padding:0!important;margin:0!important;line-height:1!important;vertical-align:middle!important;
+  color:var(--nx-ink)!important;transition:opacity .3s!important;
+}
+.nx-nav__icon:hover{opacity:.6!important;}
+.nx-nav__icon svg{width:19px!important;height:19px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.5!important;}
+.nx-nav__cart-count{
+  position:absolute!important;top:-6px!important;right:-8px!important;min-width:16px!important;height:16px!important;padding:0 3px!important;
+  background:var(--nx-ink)!important;color:#fff!important;border-radius:50%!important;
+  font-size:9px!important;font-weight:700!important;display:grid!important;place-items:center!important;line-height:1!important;
+}
+.nx-nav__cart-count[data-count="0"]{display:none!important;}
+
+.nx-nav__search{position:relative!important;}
+.nx-nav__search-panel{
+  position:absolute!important;top:calc(100% + 14px)!important;right:0!important;z-index:10!important;
+  display:flex!important;align-items:center!important;gap:6px!important;
+  background:var(--nx-bg)!important;border:1px solid var(--nx-border)!important;
+  padding:6px 6px 6px 16px!important;min-width:240px!important;
+  box-shadow:0 16px 40px rgba(3,3,2,.14)!important;
+}
+.nx-nav__search-panel[hidden]{display:none!important;}
+.nx-nav__search-panel input{
+  flex:1!important;border:0!important;background:transparent!important;outline:0!important;
+  font:inherit!important;font-size:13px!important;color:var(--nx-ink)!important;
+}
+.nx-nav__search-panel input::placeholder{color:var(--nx-ink-45)!important;}
+.nx-nav__search-panel button{
+  width:32px!important;height:32px!important;flex:none!important;display:grid!important;place-items:center!important;color:var(--nx-ink)!important;
+}
+.nx-nav__search-panel button svg{width:16px!important;height:16px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.6!important;}
+@media (max-width:520px){
+  .nx-nav__search-panel{position:fixed!important;top:76px!important;left:16px!important;right:16px!important;min-width:0!important;}
+}
+
+.nexora-navbar .nx-btn{
+  --btn-bg:var(--nx-dark)!important;--btn-fg:#fff!important;--btn-bd:var(--nx-dark)!important;--btn-sweep:#fff!important;
+  position:relative!important;z-index:0!important;overflow:hidden!important;
+  display:inline-flex!important;align-items:center!important;gap:.6em!important;padding:12px 22px!important;
+  font-size:11px!important;font-weight:600!important;letter-spacing:.14em!important;text-transform:uppercase!important;
+  background:var(--btn-bg)!important;color:var(--btn-fg)!important;border:1px solid var(--btn-bd)!important;
+  transition:color .02s linear .38s, border-color .4s var(--nx-ease)!important;
+  white-space:nowrap!important;
+}
+.nexora-navbar .nx-btn>span{position:relative!important;z-index:2!important;}
+.nexora-navbar .nx-btn::before{
+  content:""!important;position:absolute!important;z-index:1!important;inset:0!important;background:var(--btn-sweep)!important;
+  transform:translateY(101%)!important;transition:transform .4s var(--nx-ease-out)!important;
+}
+.nexora-navbar .nx-btn:hover::before,.nexora-navbar .nx-btn:focus-visible::before{transform:translateY(0)!important;}
+.nexora-navbar .nx-btn:hover,.nexora-navbar .nx-btn:focus-visible{color:var(--nx-ink)!important;border-color:var(--nx-dark)!important;}
+
+.nx-nav__burger{
+  display:none!important;flex:none!important;width:34px!important;height:34px!important;position:relative!important;
+}
+.nx-nav__burger span{
+  position:absolute!important;left:6px!important;right:6px!important;height:1.5px!important;background:var(--nx-ink)!important;
+  transition:transform .35s var(--nx-ease-out),opacity .25s!important;
+}
+.nx-nav__burger span:nth-child(1){top:12px!important;}
+.nx-nav__burger span:nth-child(2){top:17px!important;}
+.nx-nav__burger span:nth-child(3){top:22px!important;}
+.nexora-navbar.is-open .nx-nav__burger span:nth-child(1){transform:translateY(5px) rotate(45deg)!important;}
+.nexora-navbar.is-open .nx-nav__burger span:nth-child(2){opacity:0!important;}
+.nexora-navbar.is-open .nx-nav__burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg)!important;}
+
+@media (max-width:980px){
+  .nx-nav__links{display:none!important;}
+  .nx-nav__burger{display:block!important;}
+}
+@media (max-width:560px){
+  .nx-nav__actions > a.nx-btn{display:none!important;}
+}
+
+.nx-nav__mobile{
+  display:grid!important;grid-template-rows:0fr!important;transition:grid-template-rows .45s var(--nx-ease-out)!important;
+  border-top:0 solid var(--nx-border-soft)!important;
+}
+.nexora-navbar.is-open .nx-nav__mobile{grid-template-rows:1fr!important;border-top-width:1px!important;}
+.nx-nav__mobile-inner{overflow:hidden!important;}
+.nx-nav__mobile ul{padding:10px clamp(20px,5vw,48px) 22px!important;}
+.nx-nav__mobile a{
+  display:block!important;padding:13px 0!important;font-size:12px!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase!important;
+  border-bottom:1px solid var(--nx-border-soft)!important;
+}
+.nx-nav__mobile li:last-child a{border-bottom:0!important;}
+.nx-nav__mobile-cta{padding-top:16px!important;}
+.nx-nav__mobile-cta a.nx-btn{display:flex!important;width:100%!important;justify-content:center!important;padding:15px 22px!important;border-bottom:0!important;}
+
+@media (prefers-reduced-motion:reduce){
+  .nexora-navbar *,.nexora-navbar *::before,.nexora-navbar *::after{transition-duration:.001ms!important;}
+}
+</style>
+
+
+<header class="nexora-navbar" data-nx-navbar>
+
+  <div class="nx-nav__bar">
+    <a class="nx-nav__logo" href="index.html" aria-label="Nexora Packaging — home">
+      <img src="https://nexorapackaging.com/wp-content/uploads/2026/09/Nexora-Logo_1.png" alt="Nexora Packaging">
+    </a>
+
+    <nav class="nx-nav__links" aria-label="Primary">
+      <a href="shop.html">Shop</a>
+      <a href="industries.html">Shop by Industry</a>
+      <a href="import-export.html">Import Export</a>
+      <a href="order-a-sample.html">Order a Sample</a>
+      <a href="custom-size.html">Custom Packaging</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">Resources</a>
+    </nav>
+
+    <div class="nx-nav__actions">
+      <div class="nx-nav__search" data-nx-search-wrap>
+        <button class="nx-nav__icon" type="button" aria-label="Search" aria-expanded="false" data-nx-search-toggle>
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+        <form class="nx-nav__search-panel" action="index.html" method="get" data-nx-search-form hidden>
+          <input type="search" name="s" placeholder="Search products&hellip;" aria-label="Search products" required>
+          <button type="submit" aria-label="Submit search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+        </form>
+      </div>
+      <a class="nx-nav__icon" href="#nx-demo-only" aria-label="Account">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+      <a class="nx-nav__icon" href="#nx-demo-only" aria-label="Cart">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="nx-nav__cart-count" data-count="0">0</span>
+      </a>
+      <a class="nx-btn" href="custom-size.html#nx-quote"><span>Get a Custom Quote</span></a>
+      <button class="nx-nav__burger" type="button" aria-label="Toggle menu" aria-expanded="false" data-nx-burger>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nx-nav__mobile">
+    <div class="nx-nav__mobile-inner">
+      <ul>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="industries.html">Shop by Industry</a></li>
+        <li><a href="import-export.html">Import Export</a></li>
+        <li><a href="order-a-sample.html">Order a Sample</a></li>
+        <li><a href="custom-size.html">Custom Packaging</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="faq.html">Resources</a></li>
+        <li class="nx-nav__mobile-cta"><a class="nx-btn" href="custom-size.html#nx-quote"><span>Get a Custom Quote</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+</header>
+
+
+<script>
+(function () {
+  "use strict";
+  var root = document.querySelector('[data-nx-navbar]');
+  if (!root || root.dataset.nxInit === '1') return;
+  root.dataset.nxInit = '1';
+
+  var burger = root.querySelector('[data-nx-burger]');
+  burger.addEventListener('click', function () {
+    var open = root.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  /* search toggle — submits to WordPress's built-in search (?s=) */
+  var searchWrap = root.querySelector('[data-nx-search-wrap]');
+  var searchToggle = root.querySelector('[data-nx-search-toggle]');
+  var searchForm = root.querySelector('[data-nx-search-form]');
+  var searchInput = searchForm.querySelector('input');
+  searchToggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var willOpen = searchForm.hidden;
+    searchForm.hidden = !willOpen;
+    searchToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    if (willOpen) searchInput.focus();
+  });
+  document.addEventListener('click', function (e) {
+    if (!searchForm.hidden && !searchWrap.contains(e.target)) {
+      searchForm.hidden = true;
+      searchToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !searchForm.hidden) {
+      searchForm.hidden = true;
+      searchToggle.setAttribute('aria-expanded', 'false');
+      searchToggle.focus();
+    }
+  });
+
+  /* DEV: replace with live cart item count from Shopify / WooCommerce AJAX cart */
+})();
+</script>
+
+<!-- ============================================================= -->
+<!-- ====  NEXORA — SITE NAVBAR  ·  COPY BLOCK END             ==== -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- ====  NEXORA — WHY NEXORA PAGE  ·  COPY BLOCK START       ==== -->
+<!-- ====  Paste everything between START and END into a single  ==== -->
+<!-- ====  WordPress "Custom HTML" widget on this page. The site  ==== -->
+<!-- ====  header/nav and footer are separate files (navbar.html  ==== -->
+<!-- ====  and footer.html) — do NOT paste them into this page.   ==== -->
+<!-- ====  Self-contained: CSS + HTML + JS, scoped to             ==== -->
+<!-- ====  .nexora-why / .nx-*  (no theme collisions).           ==== -->
+<!-- ============================================================= -->
+<!--
+  Section 02 "Why Us" and Section 03 "Capabilities Strip" use only the
+  four published Why Us points and the four published capabilities —
+  copy is the approved wording supplied for this page. Do not add a new
+  unsupported brand claim under the H2.
+
+  Section 02 uses small line icons (not photos) per card, matching the
+  Capabilities Strip's icon treatment below it.
+
+  LINKS TO REPLACE before go-live: none — #nx-quote already points to the
+  Custom Packaging page's quote form.
+-->
+
+<style>
+/* =====================================================================
+   NEXORA WHY NEXORA — scoped styles
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+.nexora-why{
+  --nx-bg:#FCF9F8!important;
+  --nx-ink:#030302!important;
+  --nx-ink-70:rgba(3,3,2,.66);
+  --nx-ink-45:rgba(3,3,2,.45);
+  --nx-border:#D3CEC5!important;
+  --nx-border-soft:rgba(211,206,197,.55)!important;
+  --nx-surface:#FFFFFF!important;
+  --nx-dark:#030302!important;
+  --nx-on-dark-60:rgba(255,255,255,.6);
+  --nx-shadow-lg:0 2px 6px rgba(3,3,2,.06), 0 40px 80px -32px rgba(3,3,2,.30)!important;
+
+  --nx-fs-eyebrow:12px!important;
+  --nx-fs-h2:clamp(24px, 1.4vw + 16px, 32px);
+  --nx-fs-h3:clamp(18px, .6vw + 14px, 22px);
+  --nx-fs-body:14px!important;
+  --nx-fs-lead:clamp(15px, .5vw + 13px, 17px)!important;
+
+  --nx-section-y:clamp(64px, 8vw, 120px)!important;
+  --nx-gutter:clamp(20px, 5vw, 64px)!important;
+  --nx-maxw:1280px!important;
+  --nx-ease:cubic-bezier(.6,0,.2,1)!important;
+  --nx-ease-out:cubic-bezier(.16,1,.3,1)!important;
+
+  background:var(--nx-bg)!important;color:var(--nx-ink)!important;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif!important;
+  font-size:var(--nx-fs-body)!important;line-height:1.7!important;
+  -webkit-font-smoothing:antialiased!important;text-rendering:optimizeLegibility!important;overflow-x:clip!important;
+}
+.nexora-why *,.nexora-why *::before,.nexora-why *::after{box-sizing:border-box!important;}
+.nexora-why h1,.nexora-why h2,.nexora-why h3,.nexora-why h4,
+.nexora-why p,.nexora-why ul,.nexora-why li{margin:0!important;padding:0!important;}
+.nexora-why ul{list-style:none!important;}
+.nexora-why img{display:block!important;max-width:100%!important;height:auto!important;}
+.nexora-why a{color:inherit!important;text-decoration:none!important;}
+.nexora-why button{font:inherit!important;color:inherit!important;background:none!important;border:0!important;cursor:pointer!important;}
+.nexora-why svg{display:block!important;}
+
+.nx-container{width:100%!important;max-width:var(--nx-maxw)!important;margin-inline:auto!important;padding-inline:var(--nx-gutter)!important;}
+.nx-section{position:relative!important;padding-block:var(--nx-section-y)!important;}
+.nx-eyebrow{font-size:var(--nx-fs-eyebrow)!important;font-weight:600!important;letter-spacing:.24em!important;text-transform:uppercase!important;color:var(--nx-ink-70)!important;display:flex!important;align-items:center!important;gap:.9em!important;}
+.nx-eyebrow::before{content:""!important;width:32px!important;height:1px!important;background:var(--nx-ink)!important;flex:none!important;opacity:.5!important;}
+.nx-eyebrow--center{justify-content:center!important;}
+.nx-h2{font-size:var(--nx-fs-h2)!important;font-weight:600!important;line-height:1.15!important;text-transform:uppercase!important;letter-spacing:.005em!important;}
+.nx-h3{font-size:var(--nx-fs-h3)!important;font-weight:600!important;line-height:1.2!important;text-transform:uppercase!important;letter-spacing:.01em!important;}
+.nx-lead{font-size:var(--nx-fs-lead)!important;line-height:1.6!important;color:var(--nx-ink-70)!important;max-width:60ch!important;}
+.nx-sec-head{margin-bottom:clamp(30px,4vw,48px)!important;}
+.nx-sec-head .nx-h2{margin-top:14px!important;}
+.nx-sec-head .nx-lead{margin-top:14px!important;}
+.nx-sec-head--center{text-align:center!important;}
+.nx-sec-head--center .nx-lead{margin-inline:auto!important;}
+.nx-sec-no{position:absolute!important;top:calc(var(--nx-section-y)*.4)!important;right:var(--nx-gutter)!important;font-size:clamp(56px,11vw,132px)!important;font-weight:600!important;line-height:1!important;color:transparent!important;-webkit-text-stroke:1px var(--nx-border)!important;pointer-events:none!important;user-select:none!important;opacity:.7!important;}
+@media (max-width:760px){ .nx-sec-no{display:none!important;} }
+
+/* buttons */
+.nexora-why .nx-btn{--btn-bg:var(--nx-dark)!important;--btn-fg:#fff!important;--btn-bd:var(--nx-dark)!important;--btn-sweep:#fff!important;position:relative!important;z-index:0!important;overflow:hidden!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.7em!important;padding:16px 28px!important;font-size:12px!important;font-weight:600!important;letter-spacing:.16em!important;text-transform:uppercase!important;background:var(--btn-bg)!important;color:var(--btn-fg)!important;border:1px solid var(--btn-bd)!important;transition:border-color .45s var(--nx-ease)!important;}
+.nexora-why .nx-btn>span{position:relative!important;z-index:2!important;display:inline-flex!important;align-items:center!important;gap:.7em!important;}
+.nexora-why .nx-btn::before{content:""!important;position:absolute!important;z-index:1!important;inset:0!important;background:var(--btn-sweep)!important;transform:translateY(101%)!important;transition:transform .5s var(--nx-ease-out)!important;}
+.nexora-why .nx-btn:hover::before,.nexora-why .nx-btn:focus-visible::before{transform:translateY(0)!important;}
+.nx-btn__arrow{transition:transform .4s var(--nx-ease)!important;}
+.nexora-why .nx-btn:hover .nx-btn__arrow{transform:translateX(4px)!important;}
+.nexora-why .nx-btn--primary:hover,.nexora-why .nx-btn--primary:focus-visible{color:var(--nx-ink)!important;border-color:var(--nx-dark)!important;}
+.nexora-why .nx-btn--secondary{--btn-bg:transparent!important;--btn-fg:var(--nx-ink)!important;--btn-bd:var(--nx-border)!important;--btn-sweep:var(--nx-dark)!important;}
+.nexora-why .nx-btn--secondary:hover,.nexora-why .nx-btn--secondary:focus-visible{color:#fff!important;border-color:var(--nx-dark)!important;}
+.nexora-why .nx-btn--light{--btn-bg:#fff!important;--btn-fg:var(--nx-ink)!important;--btn-bd:#fff!important;--btn-sweep:var(--nx-ink)!important;}
+.nexora-why .nx-btn--light:hover,.nexora-why .nx-btn--light:focus-visible{color:#fff!important;border-color:#fff!important;}
+.nexora-why .nx-btn--ghost-dark{--btn-bg:transparent!important;--btn-fg:#fff!important;--btn-bd:rgba(255,255,255,.4)!important;--btn-sweep:#fff!important;}
+.nexora-why .nx-btn--ghost-dark:hover,.nexora-why .nx-btn--ghost-dark:focus-visible{color:var(--nx-ink)!important;border-color:#fff!important;}
+.nx-btn-row{display:flex!important;flex-wrap:wrap!important;gap:16px!important;}
+.nx-btn-row--center{justify-content:center!important;}
+
+.nx-reveal{opacity:0!important;transform:translateY(24px)!important;transition:opacity .8s var(--nx-ease-out),transform .8s var(--nx-ease-out)!important;transition-delay:calc(var(--d,0)*70ms)!important;}
+.nx-reveal.is-in{opacity:1!important;transform:none!important;}
+
+/* HERO (exact copy of about.html's .nx-about-hero, for identical hero styling across pages) */
+.nx-about-hero{
+  position:relative!important;overflow:hidden!important;isolation:isolate!important;
+  min-height:clamp(560px,74vh,740px)!important;
+  display:flex!important;align-items:center!important;
+  text-align:center!important;color:#fff!important;
+  border-bottom:1px solid var(--nx-ink)!important;
+}
+.nx-about-hero__bg{position:absolute!important;inset:0!important;z-index:-2!important;background:var(--nx-dark)!important;}
+.nx-about-hero__bg img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:50% 78%!important;transform:scale(1.12)!important;transition:transform 1.8s var(--nx-ease-out)!important;will-change:transform!important;}
+.nx-about-hero.is-ready .nx-about-hero__bg img{transform:scale(1.04)!important;}
+.nx-about-hero::after{
+  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
+  background:linear-gradient(180deg,rgba(3,3,2,.58) 0%,rgba(3,3,2,.74) 50%,rgba(3,3,2,.88) 100%)!important;
+}
+.nx-about-hero__inner{
+  width:100%!important;max-width:1040px!important;margin-inline:auto!important;
+  padding-block:clamp(64px,8vw,110px)!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+}
+.nx-about-hero__crumb{display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;gap:.6em!important;font-size:12px!important;font-weight:500!important;letter-spacing:.03em!important;color:rgba(255,255,255,.62)!important;margin-bottom:32px!important;}
+.nx-about-hero__crumb a{color:rgba(255,255,255,.62)!important;transition:color .3s!important;}
+.nx-about-hero__crumb a:hover{color:#fff!important;}
+.nx-about-hero__crumb span{color:rgba(255,255,255,.4)!important;}
+.nx-about-hero__crumb b{color:#fff!important;font-weight:600!important;}
+.nx-about-hero .nx-eyebrow{justify-content:center!important;color:rgba(255,255,255,.78)!important;margin-bottom:26px!important;font-size:13px!important;letter-spacing:.28em!important;}
+.nx-about-hero .nx-eyebrow::before{background:#fff!important;opacity:.7!important;}
+.nexora-why .nx-about-hero__title{
+  font-size:clamp(30px,4vw,52px)!important;font-weight:600!important;line-height:1.1!important;letter-spacing:-.005em!important;
+  text-transform:uppercase!important;color:#fff!important;margin:0 0 36px!important;text-shadow:0 2px 24px rgba(3,3,2,.4)!important;
+  margin-bottom: 30px !important;
+}
+.nx-about-hero__title .nx-line{display:block!important;overflow:hidden!important;}
+.nx-about-hero__title .nx-line > span{
+  display:block!important;transform:translateY(105%)!important;
+  transition:transform 1s var(--nx-ease-out)!important;
+  transition-delay:calc(var(--l,0) * 110ms + 120ms)!important;
+}
+.nx-about-hero.is-ready .nx-about-hero__title .nx-line > span{transform:translateY(0)!important;}
+.nexora-why .nx-about-hero__copy{
+  font-size:clamp(14px,.5vw + 12px,16px)!important;color:rgba(255,255,255,.82)!important;line-height:1.6!important;
+  max-width:min(92%,82ch)!important;
+  margin:0 auto 60px!important;text-shadow:0 1px 16px rgba(3,3,2,.35)!important;
+  opacity:0!important;transform:translateY(16px)!important;transition:opacity .9s var(--nx-ease-out) .5s, transform .9s var(--nx-ease-out) .5s!important;
+  margin-bottom: 30px !important;
+}
+.nx-about-hero.is-ready .nx-about-hero__copy{opacity:1!important;transform:none!important;}
+.nx-about-hero .nx-btn-row{
+  justify-content:center!important;gap:20px!important;margin-top:0!important;
+  opacity:0!important;transform:translateY(16px)!important;transition:opacity .9s var(--nx-ease-out) .64s, transform .9s var(--nx-ease-out) .64s!important;
+}
+.nx-about-hero.is-ready .nx-btn-row{opacity:1!important;transform:none!important;}
+.nx-about-hero__scroll{
+  position:absolute!important;left:50%!important;bottom:26px!important;transform:translateX(-50%)!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;
+  font-size:9px!important;font-weight:600!important;letter-spacing:.28em!important;text-transform:uppercase!important;color:rgba(255,255,255,.55)!important;
+}
+.nx-about-hero__scroll span{width:1px!important;height:34px!important;background:linear-gradient(rgba(255,255,255,.6),transparent)!important;}
+@media (max-width:640px){
+  .nx-about-hero__copy{max-width:42ch!important;}
+}
+@media (max-width:560px){
+  .nx-about-hero{min-height:0!important;}
+  .nx-about-hero__scroll{display:none!important;}
+}
+
+/* WHY US — 4 benefit cards */
+.nx-why__grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:clamp(16px,2vw,24px)!important;}
+.nx-why-card{border:1px solid var(--nx-border)!important;background:var(--nx-surface)!important;padding:clamp(22px,2.4vw,30px)!important;display:flex!important;flex-direction:column!important;gap:12px!important;transition:transform .5s var(--nx-ease-out),box-shadow .5s var(--nx-ease-out),border-color .4s!important;}
+.nx-why-card:hover{transform:translateY(-6px)!important;box-shadow:var(--nx-shadow-lg)!important;border-color:var(--nx-ink)!important;}
+.nx-why-card__icon{width:42px!important;height:42px!important;border:1px solid var(--nx-border)!important;display:grid!important;place-items:center!important;}
+.nx-why-card__icon svg{width:19px!important;height:19px!important;stroke:var(--nx-ink)!important;fill:none!important;stroke-width:1.4!important;}
+.nx-why-card__no{font-size:11px!important;font-weight:700!important;letter-spacing:.1em!important;color:var(--nx-ink-45)!important;}
+.nx-why-card__t{font-size:13px!important;font-weight:600!important;letter-spacing:.05em!important;text-transform:uppercase!important;}
+.nx-why-card__d{font-size:12.5px!important;color:var(--nx-ink-70)!important;line-height:1.6!important;}
+@media (max-width:980px){ .nx-why__grid{grid-template-columns:1fr 1fr!important;} }
+@media (max-width:560px){ .nx-why__grid{grid-template-columns:1fr!important;} }
+
+/* CAPABILITIES STRIP (secondary proof row, no imagery) */
+.nx-cap__grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:clamp(14px,1.6vw,20px)!important;}
+.nx-cap{border:1px solid var(--nx-border)!important;background:var(--nx-surface)!important;padding:clamp(18px,2vw,24px)!important;display:flex!important;flex-direction:column!important;gap:10px!important;}
+.nx-cap__icon{width:34px!important;height:34px!important;border:1px solid var(--nx-border)!important;display:grid!important;place-items:center!important;}
+.nx-cap__icon svg{width:16px!important;height:16px!important;stroke:var(--nx-ink)!important;fill:none!important;stroke-width:1.4!important;}
+.nx-cap__t{font-size:11.5px!important;font-weight:600!important;letter-spacing:.06em!important;text-transform:uppercase!important;}
+.nx-cap__d{font-size:12px!important;color:var(--nx-ink-70)!important;line-height:1.55!important;}
+@media (max-width:980px){ .nx-cap__grid{grid-template-columns:1fr 1fr!important;} }
+@media (max-width:560px){ .nx-cap__grid{grid-template-columns:1fr!important;} }
+
+/* CUSTOM PACKAGING CTA (dark band, no image) */
+.nx-cta-band{background:var(--nx-dark)!important;color:#fff!important;text-align:center!important;}
+.nx-cta-band__inner{padding-block:clamp(64px,9vw,110px)!important;max-width:640px!important;margin-inline:auto!important;}
+.nx-cta-band .nx-eyebrow{justify-content:center!important;color:rgba(255,255,255,.7)!important;}
+.nx-cta-band .nx-eyebrow::before{background:#fff!important;}
+.nx-cta-band .nx-h2{color:#fff!important;margin:18px 0 28px!important;}
+
+@media (max-width:440px){
+  .nexora-why .nx-btn{width:100%!important;}
+  .nexora-why .nx-btn-row{width:100%!important;}
+}
+@media (prefers-reduced-motion:reduce){
+  .nexora-why *,.nexora-why *::before,.nexora-why *::after{transition-duration:.001ms!important;animation-duration:.001ms!important;}
+  .nexora-why .nx-reveal{opacity:1!important;transform:none!important;}
+  .nexora-why .nx-about-hero__bg img{transform:none!important;}
+  .nexora-why .nx-about-hero__title .nx-line > span,
+  .nexora-why .nx-about-hero__copy,
+  .nexora-why .nx-about-hero .nx-btn-row{opacity:1!important;transform:none!important;}
+}
+</style>
+
+
+<div class="nexora-why">
+
+  <!-- 01 — HERO (matches about.html's .nx-about-hero exactly) -->
+  <section class="nx-about-hero" aria-labelledby="nx-why-hero">
+    <span class="nx-sec-no" aria-hidden="true">01</span>
+    <div class="nx-about-hero__bg" aria-hidden="true">
+      <img src="render/69.png" alt="" loading="eager" decoding="async" data-parallax="hero">
+    </div>
+    <div class="nx-container nx-about-hero__inner">
+      <nav class="nx-about-hero__crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>&rarr;</span><b>Why Nexora</b></nav>
+      <p class="nx-eyebrow nx-eyebrow--center">Why Us</p>
+      <h1 class="nx-about-hero__title" id="nx-why-hero">
+        <span class="nx-line" style="--l:0"><span>Architecting Superior Protection</span></span>
+        <span class="nx-line" style="--l:1"><span>Through Industrial Excellence</span></span>
+      </h1>
+      <p class="nx-about-hero__copy">Four reasons businesses trust Nexora with their packaging.</p>
+      <div class="nx-btn-row nx-btn-row--center">
+        <a class="nx-btn nx-btn--light" href="custom-size.html"><span>Explore Custom Packaging</span></a>
+      </div>
+    </div>
+    <span class="nx-about-hero__scroll" aria-hidden="true">Scroll<span></span></span>
+  </section>
+
+
+  <!-- 02 — WHY US -->
+  <section class="nx-section">
+    <span class="nx-sec-no" aria-hidden="true">02</span>
+    <div class="nx-container">
+      <div class="nx-sec-head nx-sec-head--center nx-reveal">
+        <p class="nx-eyebrow nx-eyebrow--center">Why Us</p>
+        <h2 class="nx-h2">Architecting superior protection through industrial excellence</h2>
+      </div>
+      <div class="nx-why__grid nx-reveal" style="--d:1">
+        <div class="nx-why-card">
+          <span class="nx-why-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 7-7 9-3.5-2-7-4-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span class="nx-why-card__no">01</span>
+          <span class="nx-why-card__t">Premium Manufacturing</span>
+          <span class="nx-why-card__d">Crystal-clear lids and bases, a protective membrane and precision-cut inserts, finished to a consistent standard on every box.</span>
+        </div>
+        <div class="nx-why-card">
+          <span class="nx-why-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+          <span class="nx-why-card__no">02</span>
+          <span class="nx-why-card__t">Fast Turnaround</span>
+          <span class="nx-why-card__d">Streamlined prototyping and production logistics keep your launch timeline on track.</span>
+        </div>
+        <div class="nx-why-card">
+          <span class="nx-why-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="7" rx="2"/><rect x="4" y="12" width="16" height="9" rx="2"/><path d="M9 10v2M15 10v2"/><path d="M12 14.2l2 2-2 2-2-2z"/></svg></span>
+          <span class="nx-why-card__no">03</span>
+          <span class="nx-why-card__t">Custom Engineering</span>
+          <span class="nx-why-card__d">An in-house design team specializing in structural and aesthetic optimization for complex requirements.</span>
+        </div>
+        <div class="nx-why-card">
+          <span class="nx-why-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
+          <span class="nx-why-card__no">04</span>
+          <span class="nx-why-card__t">Global Shipping</span>
+          <span class="nx-why-card__d">Reliable international distribution with secure, sustainable material handling at every stage.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 03 — CAPABILITIES STRIP (optional secondary proof row) -->
+  <section class="nx-section" style="background:var(--nx-bg);border-block:1px solid var(--nx-border-soft);">
+    <span class="nx-sec-no" aria-hidden="true">03</span>
+    <div class="nx-container">
+      <div class="nx-sec-head nx-sec-head--center nx-reveal">
+        <p class="nx-eyebrow nx-eyebrow--center">Capabilities</p>
+        <h2 class="nx-h2">Built to spec</h2>
+      </div>
+      <div class="nx-cap__grid nx-reveal" style="--d:1">
+        <div class="nx-cap">
+          <span class="nx-cap__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19L19 5"/><path d="M14 4l6 6"/><path d="M4 20l3-1 1-3"/></svg></span>
+          <span class="nx-cap__t">Laser Engraving</span>
+          <span class="nx-cap__d">High-definition logo, script, and foil stamping for branded presentation.</span>
+        </div>
+        <div class="nx-cap">
+          <span class="nx-cap__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 6v12M16 6v12" opacity=".5"/></svg></span>
+          <span class="nx-cap__t">Foam Inserts</span>
+          <span class="nx-cap__d">Multi-density precision-cut foam for complex product geometries.</span>
+        </div>
+        <div class="nx-cap">
+          <span class="nx-cap__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
+          <span class="nx-cap__t">ESD-Safe Packaging</span>
+          <span class="nx-cap__d">Certified anti-static materials for electronics safety and compliance.</span>
+        </div>
+        <div class="nx-cap">
+          <span class="nx-cap__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="7" rx="2"/><rect x="4" y="12" width="16" height="9" rx="2"/><path d="M9 10v2M15 10v2"/><path d="M12 14.2l2 2-2 2-2-2z"/></svg></span>
+          <span class="nx-cap__t">Custom Sizes</span>
+          <span class="nx-cap__d">Non-standard dimensions built to exact product specifications.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 04 — CUSTOM PACKAGING CTA (dark band) -->
+  <section class="nx-cta-band" aria-labelledby="nx-why-cta-title">
+    <div class="nx-container nx-cta-band__inner nx-reveal">
+      <p class="nx-eyebrow nx-eyebrow--center">Get started</p>
+      <h2 class="nx-h2" id="nx-why-cta-title">Ready to create your custom packaging?</h2>
+      <div class="nx-btn-row nx-btn-row--center">
+        <a class="nx-btn nx-btn--light" href="custom-size.html#nx-quote"><span>Start Your Project</span></a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /.nexora-why -->
+
+
+<script>
+(function () {
+  "use strict";
+  var root = document.querySelector('.nexora-why');
+  if (!root || root.dataset.nxInit === '1') return;
+  root.dataset.nxInit = '1';
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveal on scroll */
+  (function () {
+    var els = root.querySelectorAll('.nx-reveal');
+    if (!('IntersectionObserver' in window) || reduceMotion) {
+      els.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* hero intro + parallax */
+  (function () {
+    var hero = root.querySelector('.nx-about-hero');
+    if (!hero) return;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('is-ready'); }); });
+    if (reduceMotion) return;
+    var img = hero.querySelector('.nx-about-hero__bg img');
+    if (!img) return;
+    var ticking = false;
+    function update() {
+      var r = hero.getBoundingClientRect();
+      var vh = window.innerHeight || 1;
+      if (r.bottom < 0 || r.top > vh) { ticking = false; return; }
+      var progress = (r.top + r.height / 2 - vh / 2) / vh;
+      var ty = Math.max(-24, Math.min(24, progress * -36));
+      img.style.transform = 'scale(1.08) translate3d(0,' + ty.toFixed(2) + 'px,0)';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  })();
+})();
+</script>
+
+<!-- ============================================================= -->
+<!-- ====  NEXORA — WHY NEXORA PAGE  ·  COPY BLOCK END         ==== -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- ====  NEXORA — SITE FOOTER  ·  COPY BLOCK START           ==== -->
+<!-- ====  Paste everything between START and END into the       ==== -->
+<!-- ====  WordPress theme's FOOTER template part (NOT into any   ==== -->
+<!-- ====  individual page). Self-contained: CSS + HTML + JS,     ==== -->
+<!-- ====  scoped to .nexora-footer / .nx-*  (no theme collisions).=== -->
+<!-- ============================================================= -->
+<!--
+  2026-09-15: client reported Reviews / White Papers / FAQs / Bulk Orders /
+  Shop by Use Case / Refund Policy / Shipping & Delivery as "not working" in
+  the footer. Fixed — those pages now exist (reviews.html,
+  faq.html, bulk-orders.html, use-cases.html, returns-refunds.html -> live slug
+  /returns-and-refunds/,
+  shipping-delivery.html) so the links now point to their live URLs, assuming
+  the plain slug-matches-filename pattern used by every other page on this
+  site (e.g. about.html -> /about/). VERIFY each slug once published — if any
+  differs, update the href here.
+  2026-09-29: White Papers link removed from the footer per client (not to be
+  linked anywhere on the site).
+
+  2026-09-18: Best Sellers, New Arrivals (dynamic WooCommerce sort views) and
+  Blog (no index built yet) removed from the Shop/Resources columns since
+  none of the three is live yet — re-add once each exists. Brand name +
+  description in the first column now link to the homepage.
+
+  STILL REPLACE before go-live:
+    #nx-terms -> Terms page, once drafted
+  Privacy Policy now points to privacy-policy.html (see that file).
+  Email and address are real: info@nexorapackaging.com / Los Angeles Studio,
+  12906 Telegraph Road, Santa Fe Springs, CA 90670 (confirmed 2026-09-11). Phone is
+  still a placeholder pending client confirmation (see contact.html notes).
+-->
+
+<style>
+/* =====================================================================
+   NEXORA FOOTER — scoped styles
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.nexora-footer{
+  --nx-dark:#030302!important;
+  --nx-on-dark:#FFFFFF!important;
+  --nx-on-dark-70:rgba(255,255,255,.68);
+  --nx-on-dark-45:rgba(255,255,255,.45);
+  --nx-border-soft:rgba(255,255,255,.14)!important;
+  --nx-ease-out:cubic-bezier(.16,1,.3,1)!important;
+
+  background:var(--nx-dark)!important;color:var(--nx-on-dark)!important;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif!important;
+  font-size:13px!important;line-height:1.7!important;
+  -webkit-font-smoothing:antialiased!important;
+}
+.nexora-footer *,.nexora-footer *::before,.nexora-footer *::after{box-sizing:border-box!important;}
+.nexora-footer ul{list-style:none!important;margin:0!important;padding:0!important;}
+.nexora-footer a{color:inherit!important;text-decoration:none!important;}
+.nexora-footer h3,.nexora-footer p{margin:0!important;}
+
+.nx-ftr__container{max-width:1280px!important;margin-inline:auto!important;padding-inline:clamp(20px,5vw,64px)!important;}
+
+.nx-ftr__top{padding-block:clamp(52px,7vw,88px)!important;}
+.nx-ftr__grid{
+  display:grid!important;grid-template-columns:1.3fr repeat(5,1fr)!important;gap:clamp(24px,3vw,40px)!important;align-items:start!important;
+}
+.nexora-footer .nx-ftr__brand-name{font-size:18px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;margin-bottom:14px!important;color:var(--nx-on-dark)!important;}
+.nx-ftr__brand p{color:var(--nx-on-dark-70)!important;max-width:34ch!important;font-size:13px!important;line-height:1.7!important;}
+
+.nx-ftr__col h3{
+  font-size:11px!important;font-weight:600!important;letter-spacing:.18em!important;text-transform:uppercase!important;
+  color:var(--nx-on-dark-45)!important;margin-bottom:18px!important;
+}
+.nx-ftr__col ul{display:flex!important;flex-direction:column!important;gap:11px!important;}
+.nx-ftr__col a{
+  font-size:13px!important;color:var(--nx-on-dark-70)!important;transition:color .3s!important;position:relative!important;
+}
+.nx-ftr__col a:hover{color:#fff!important;}
+
+@media (max-width:900px){
+  .nx-ftr__grid{grid-template-columns:1fr 1fr!important;}
+  .nx-ftr__brand{grid-column:1/-1!important;margin-bottom:8px!important;}
+}
+@media (max-width:520px){
+  .nx-ftr__grid{grid-template-columns:1fr 1fr!important;gap:28px 20px!important;}
+}
+@media (max-width:400px){
+  .nx-ftr__grid{grid-template-columns:1fr!important;}
+}
+
+.nx-ftr__bottom{
+  border-top:1px solid var(--nx-border-soft)!important;
+  padding-block:22px!important;
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+}
+.nx-ftr__copy{font-size:11.5px!important;color:var(--nx-on-dark-45)!important;letter-spacing:.02em!important;}
+.nx-ftr__legal{display:flex!important;flex-wrap:wrap!important;gap:18px!important;}
+.nx-ftr__legal a{font-size:11.5px!important;color:var(--nx-on-dark-45)!important;transition:color .3s!important;}
+.nx-ftr__legal a:hover{color:#fff!important;}
+
+@media (prefers-reduced-motion:reduce){
+  .nexora-footer *,.nexora-footer *::before,.nexora-footer *::after{transition-duration:.001ms!important;}
+}
+</style>
+
+
+<footer class="nexora-footer">
+  <div class="nx-ftr__container nx-ftr__top">
+    <div class="nx-ftr__grid">
+
+      <div class="nx-ftr__brand">
+        <a href="index.html">
+          <p class="nx-ftr__brand-name">Nexora Packaging</p>
+          <p>Presentation and protective packaging engineered around the product it's built to hold.</p>
+        </a>
+      </div>
+
+      <div class="nx-ftr__col">
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="shop.html">All Products</a></li>
+          <li><a href="industries.html">Shop by Industry</a></li>
+          <li><a href="use-cases.html">Shop by Use Case</a></li>
+        </ul>
+      </div>
+
+      <div class="nx-ftr__col">
+        <h3>Custom Packaging</h3>
+        <ul>
+          <li><a href="custom-size.html">Custom Solutions</a></li>
+          <li><a href="bulk-orders.html">Bulk Orders</a></li>
+        </ul>
+      </div>
+
+      <div class="nx-ftr__col">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="faq.html">FAQs</a></li>
+        </ul>
+      </div>
+
+      <div class="nx-ftr__col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+      </div>
+
+      <div class="nx-ftr__col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:info@nexorapackaging.com">info@nexorapackaging.com</a></li>
+          <li><a href="https://maps.google.com/?cid=3968984403252946597&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF&amp;hl=en&amp;gl=IN&amp;source=embed" target="_blank" rel="noopener">Los Angeles Studio<br>12906 Telegraph Road<br>Santa Fe Springs, CA 90670</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nx-ftr__container">
+    <div class="nx-ftr__bottom">
+      <p class="nx-ftr__copy">&copy; <span data-nx-year></span> Nexora Packaging. All rights reserved.</p>
+      <nav class="nx-ftr__legal" aria-label="Policies">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="returns-refunds.html">Refund Policy</a>
+        <a href="shipping-delivery.html">Shipping &amp; Delivery</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  "use strict";
+  var y = document.querySelector('.nexora-footer [data-nx-year]');
+  if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
+
+<!-- ============================================================= -->
+<!-- ====  NEXORA — SITE FOOTER  ·  COPY BLOCK END             ==== -->
+<!-- ============================================================= -->
+
+<!-- DEMO PREVIEW ONLY (not part of the WordPress build) -->
+<style>
+.nx-demo-toast{position:fixed!important;left:50%!important;bottom:24px!important;transform:translate(-50%,20px)!important;z-index:2147483647!important;max-width:min(92vw,520px)!important;padding:14px 20px!important;background:#030302!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)!important;font:500 13px/1.5 Inter,Arial,sans-serif!important;letter-spacing:.02em!important;text-align:center!important;box-shadow:0 18px 40px -12px rgba(0,0,0,.45)!important;opacity:0!important;pointer-events:none!important;transition:opacity .3s,transform .3s!important;}
+.nx-demo-toast.is-on{opacity:1!important;transform:translate(-50%,0)!important;}
+</style>
+<script>
+(function(){
+  var t,timer;
+  function toast(msg){
+    if(!t){t=document.createElement('div');t.className='nx-demo-toast';t.setAttribute('role','status');document.body.appendChild(t);}
+    t.textContent=msg;t.classList.add('is-on');clearTimeout(timer);timer=setTimeout(function(){t.classList.remove('is-on');},4200);
+  }
+  document.addEventListener('submit',function(e){
+    var f=e.target;e.preventDefault();e.stopImmediatePropagation();
+    if(f.classList.contains('cart')){toast('Demo preview: on the live website this adds the box to your cart.');return;}
+    if(f.matches('[data-nx-search-form]')){toast('Demo preview: search works on the live website.');return;}
+    toast('Demo preview: on the live website this form is sent to the Nexora team.');
+  },true);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#nx-demo-only"]');
+    if(a){e.preventDefault();toast('Demo preview: cart, checkout and account work on the live website.');}
+  },true);
+})();
+</script>
+</body>
+</html>
